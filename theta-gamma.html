@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theta-வா, Gamma-வா? 5 Fingers Trend நாட்களின் உண்மைக் கணக்கு — Math by Thomas</title>
+<meta name="description" content="14:50 வரை option வைத்தால் theta அழிக்குமா? 39 live 5 Fingers trades, உண்மையான 1-நிமிட option விலைகள்: trend நாட்களில் gamma +426, theta −63 மட்டும். உண்மையான எதிரி IV குறைவு (−319). Math by Thomas ஆய்வு.">
+<meta property="og:title" content="Theta-வா, Gamma-வா? 5 Fingers Trend நாட்களின் உண்மைக் கணக்கு — Math by Thomas">
+<meta property="og:description" content="14:50 வரை option வைத்தால் theta அழிக்குமா? 39 live 5 Fingers trades, உண்மையான 1-நிமிட option விலைகள்: trend நாட்களில் gamma +426, theta −63 மட்டும். உண்மையான எதிரி IV குறைவு (−319). Math by Thomas ஆய்வு.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathbythomas.in/theta-gamma.html">
+<meta property="og:image" content="https://mathbythomas.in/theta-gamma-waterfall.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="logo.svg" width="46" height="46" alt=""><b>Math by Thomas</b></a>
+  <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<div class="wrap tvbf-wrap"><p class="bf"><a href="https://www.tradingview.com/black-friday/?aff_id=152629&amp;utm_source=creative&amp;utm_lang=EN" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:600px)" srcset="https://s3.tradingview.com/pub/referrals/creatives/BF/EN/300x250InlineRectangle.jpg 1x, https://s3.tradingview.com/pub/referrals/creatives/BF/EN/600x500InlineRectangle.jpg 2x" width="300" height="250"><img src="https://s3.tradingview.com/pub/referrals/creatives/BF/EN/728x90Leaderboard.jpg" srcset="https://s3.tradingview.com/pub/referrals/creatives/BF/EN/728x90Leaderboard.jpg 1x, https://s3.tradingview.com/pub/referrals/creatives/BF/EN/1456x180Leaderboard.jpg 2x" width="728" height="90" alt="TradingView Black Friday - up to 80% off (affiliate link)" loading="lazy"></picture></a></p>
+    <div class="bf-promo"><a href="https://www.tradingview.com/black-friday/?aff_id=152629&amp;utm_source=website_strip" target="_blank" rel="sponsored noopener"><span class="bf-p1">🔥 TradingView Black Friday</span><span class="bf-p2">Up to <b>80% off</b> annual plans · <b>+1 month free</b> · <b>$15 coupon</b> via our link</span><span class="bf-p3 ta">80% வரை தள்ளுபடி · 1 மாதம் இலவசம் · நம் link மூலம் $15 coupon · 2-Dec மதியம் 1:30 வரை</span><span class="bf-btn">Grab the offer →</span></a></div></div>
+
+<main class="wrap">
+<article class="doc">
+  <div class="hero" style="padding-bottom:0">
+    <p class="ta"><a href="articles.html">← Articles</a> · Options ஆய்வு</p>
+    <h1>Theta-வா, Gamma-வா?</h1>
+    <p class="lead">5 Fingers Trend நாட்களின் உண்மைக் கணக்கு</p>
+    <p class="ta">Thomas Aaroon · 28 November 2026 · தமிழ்</p>
+  </div>
+
+<h2>சுருக்கம்</h2>
+<p><strong>Trend நாட்களில் Gamma, Theta-வைவிட 6.7 மடங்கு அதிகம் கொடுத்தது.</strong> 5 Fingers-இன் 20 trend trades-இல் gamma <strong>+426 points</strong> சேர்த்தது; theta எடுத்தது <strong>−63 points</strong> மட்டுமே.</p>
+<p>உண்மையில் option buyer-இன் பணத்தை அதிகம் எடுத்தது theta அல்ல, <strong>IV குறைவு</strong>. 39 trades-இல் IV <strong>−319 points</strong> எடுத்தது; theta <strong>−101 points</strong>, அதாவது IV-இன் மூன்றில் ஒரு பங்குதான்.</p>
+<p>இது யூகம் அல்ல. 07 அக்டோபர் – 27 நவம்பர் 2026 வரை Telegram-இல் வந்த live signals, traders உண்மையில் வாங்கிய weekly ATM option-இன் 1-நிமிட விலைகளுடன் அளக்கப்பட்டது.</p>
+
+<h2>கேள்வி: 14:50 வரை வைத்தால் Theta அழிக்குமா?</h2>
+<p>Option buyers அடிக்கடி கேட்கும் கேள்வி இது. "இவ்வளவு நேரம் வைத்தால் time decay premium-ஐத் தின்றுவிடும்" என்பது பொதுவான பயம்.</p>
+<p>இன்னொரு பொதுவான கணக்கு: "ATM option delta 0.5. அதனால் Nifty 200 points நகர்ந்தால் option 100 points."</p>
+<p>இரண்டு கூற்றையும் உண்மையான விலைகளால் சோதித்தோம். Option-இல் கிடைத்த ஒவ்வொரு point-ம் எங்கிருந்து வந்தது, எங்கே போனது என்று நான்கு பகுதிகளாகப் பிரித்தோம்.</p>
+
+<h2>Data மற்றும் கணக்கு முறை</h2>
+<p>39 live trades அளக்கப்பட்டன. 13-Oct trade-க்கு 14:50 option விலை இல்லை; அது இந்தப் பிரிப்பில் சேரவில்லை.</p>
+<ol>
+<li><strong>Option விலை:</strong> Dhan 1-நிமிட candles (expire ஆன weekly contracts). Entry நேரத்தில் ATM strike, CE (LONG) / PE (SHORT). Expiry நாளில் அடுத்த வார contract.</li>
+<li><strong>ஒவ்வொரு நிமிடமும்:</strong> Black-Scholes மூலம் அந்த நிமிடத்தின் delta, gamma, theta, vega கணக்கிடப்பட்டன (Dhan IV, Nifty விலை, expiry வரை நேரம், rate 6%).</li>
+<li><strong>Option points நான்காகப் பிரிக்கப்பட்டன:</strong>
+<ul>
+<li><strong>Start delta</strong> = entry delta × முழு Nifty நகர்வு. Delta மாறாமல் இருந்தால் கிடைத்திருக்கும் அளவு.</li>
+<li><strong>Gamma</strong> = Nifty நகர நகர delta உயர்ந்ததால் கிடைத்த கூடுதல் points.</li>
+<li><strong>Theta</strong> = நேரம் கடந்ததால் இழந்த points.</li>
+<li><strong>IV</strong> = implied volatility மாறியதால் வந்த / போன points.</li>
+</ul></li>
+<li><strong>மீதி:</strong> உண்மையான option points − மேலே உள்ள நான்கின் கூட்டல். இதுவும் காட்டப்படுகிறது.</li>
+</ol>
+<p><strong>Trend நாள்</strong> = 14:50-இல் exit ஆகி, Nifty-இல் லாபத்தில் முடிந்த trade (லாபம் எவ்வளவானாலும்). இத்தகைய 20 trades இருந்தன.</p>
+
+<h2>Trend நாட்கள்: Gamma vs Theta</h2>
+<p>20 trend trades-இல் option +2,147 points கொடுத்தது; 0.5 கணக்கு சொல்வது +1,854 மட்டுமே. வித்தியாசத்தைக் கொடுத்தது gamma.</p>
+<p><img src="theta-gamma-waterfall.png" alt="20 trend trades: start delta +1,867, gamma +426, theta −63, IV −154, மீதி +71, உண்மையான option +2,147" style="width:100%;height:auto;border-radius:12px" loading="lazy"></p>
+<p>Delta சராசரியாக 0.51-இல் தொடங்கி 14:50-இல் 0.70 ஆனது. Gamma +426 points சேர்த்தது; theta 5 மணி நேரத்தில் ஒரு trade-க்கு சராசரி 3 points மட்டுமே எடுத்தது.</p>
+
+<h2>ஒரு நாள் உதாரணம்: 08-Oct மற்றும் 20-Nov</h2>
+<p>இரண்டு 5 Fingers trend நாட்களிலும் option, 0.5 கணக்கைவிட 40 points-க்கு மேல் கொடுத்தது. 330 நிமிடம் வைத்திருந்தும் theta 3 points-ஐக்கூட தாண்டவில்லை.</p>
+<div class="tablewrap"><table>
+<thead><tr><th></th><th>08-Oct 5F SHORT</th><th>20-Nov 5F LONG</th></tr></thead>
+<tbody>
+<tr><td>Nifty நகர்வு (points)</td><td>+316</td><td>+285</td></tr>
+<tr><td>0.5 கணக்கு (points)</td><td>+158</td><td>+143</td></tr>
+<tr><td><strong>உண்மையான option (points)</strong></td><td><strong>+200.7</strong></td><td><strong>+199.6</strong></td></tr>
+<tr><td>Start delta</td><td>+156.2</td><td>+150.3</td></tr>
+<tr><td>Gamma</td><td>+47.5</td><td>+58.3</td></tr>
+<tr><td>Theta</td><td>−2.5</td><td>−3.4</td></tr>
+<tr><td>IV</td><td>+1.2</td><td>−31.1</td></tr>
+<tr><td>மீதி</td><td>−1.7</td><td>+25.4</td></tr>
+<tr><td>Delta (09:20 → 14:50)</td><td>0.50 → 0.80</td><td>0.53 → 0.86</td></tr>
+</tbody></table></div>
+<p>காலையில் 0.50 ஆக இருந்த delta, மதியம் 0.80-ஐத் தாண்டியது. Nifty-இன் கடைசி 100 points-இல் option கிட்டத்தட்ட 80 points எடுத்தது. இதுதான் gamma-வின் வேலை.</p>
+<p>20-Nov-இல் IV குறைவு 31 points எடுத்தும், gamma 58 points கொடுத்ததால் option கிட்டத்தட்ட 200 points வந்தது.</p>
+
+<h2>உண்மையான எதிரி: IV குறைவு</h2>
+<p>Option buyer-இன் பணத்தை அதிகம் எடுத்தது IV குறைவு: 39 trades-இல் <strong>−319 points</strong>. Theta −101 points மட்டுமே.</p>
+<p>பெரும்பாலான நாட்களில் காலையில் IV அதிகமாக இருந்து, மதியம் குறைந்தது. இது மூன்று trades-இல் தெளிவாகத் தெரிகிறது:</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Trade</th><th>Nifty</th><th>Option</th><th>Theta</th><th>IV பங்கு</th><th>IV (09:20 → exit)</th></tr></thead>
+<tbody>
+<tr><td>27-Oct PDH/PDL LONG</td><td>0</td><td>−37.4</td><td>−3.6</td><td>−33.7</td><td>17.4% → 14.7%</td></tr>
+<tr><td>18-Nov PDH/PDL SHORT</td><td>+30</td><td>−6.5</td><td>−3.5</td><td>−19.1</td><td>16.5% → 14.9%</td></tr>
+<tr><td>06-Nov ORB 30 LONG</td><td>+285</td><td>+208.6</td><td>−5.4</td><td>+35.2</td><td>15.2% → 19.7%</td></tr>
+</tbody></table></div>
+<ol>
+<li>27-Oct: Nifty இருந்த இடத்திலேயே முடிந்தது. Option 37 points இழந்தது. அதில் theta 4 points; IV 34 points.</li>
+<li>18-Nov: Nifty-இல் +30 லாபம். ஆனால் IV குறைவால் option −6.5.</li>
+<li>06-Nov: IV உயர்ந்த அரிதான நாள். IV-யே +35 points கொடுத்தது.</li>
+</ol>
+<p>39 trades-இல் 29 trades-இல் entry IV-விட exit IV குறைவாக இருந்தது. இது இந்த 8 வார data-வில் கண்ட போக்கு; மாறாத விதி அல்ல.</p>
+
+<h2>நஷ்ட, BE நாட்கள்</h2>
+<p>நஷ்ட நாட்களிலும் gamma buyer-க்கு சாதகமாகவே வேலை செய்தது. Nifty எதிர்திசையில் போனபோது delta குறைந்தது; இழப்பு மெதுவாக வளர்ந்தது.</p>
+<ol>
+<li><strong>SL trades (7):</strong> Nifty −730, option −448. Delta 0.51-இலிருந்து 0.40-க்கு குறைந்தது; gamma +38 points தடுத்தது. ஆனால் IV −113 points எடுத்தது; theta −12 மட்டுமே.</li>
+<li><strong>14:50 exit, நஷ்டம் (5):</strong> Nifty −230, option −187. IV −63, theta −24.</li>
+<li><strong>BE trades (7):</strong> Nifty 0, option −12.4 மொத்தம்; ஒரு trade-க்கு சராசரி −2 points. 3 முதல் 31 நிமிடத்தில் exit ஆனதால் theta-வுக்கு நேரமே இல்லை (மொத்தம் −1.6).</li>
+</ol>
+
+<h2>Traders-க்கு இதன் பொருள்</h2>
+<p>14:50 வரை வைத்திருப்பது trend நாட்களில் option buyer-க்கு நஷ்டம் அல்ல, அதுதான் gamma வேலை செய்யும் நேரம்.</p>
+<ol>
+<li><strong>Theta பயம் அளவுக்கு மீறியது.</strong> Weekly ATM option-இல் 5 மணி நேர theta சராசரி 3 points. ஒரு மணிக்கு சுமார் 0.7 point.</li>
+<li><strong>0.5 delta கணக்கு trend நாட்களைக் குறைவாகக் காட்டுகிறது.</strong> Delta 0.51-இல் தொடங்கி 0.70-க்கு உயர்கிறது.</li>
+<li><strong>IV-ஐக் கவனியுங்கள்.</strong> காலையில் IV அதிகமாக இருக்கும் நாளில், Nifty சிறிய நகர்வு மட்டும் செய்தால் option லாபம் கொடுக்காமல் போகலாம் (18-Nov).</li>
+<li><strong>சிறிய நகர்வு நாட்களில் option, Nifty-யைவிட மோசமாக முடிகிறது.</strong> Nifty +75 / +87 நாட்களில் (17-Nov) option +23 / +26 மட்டுமே.</li>
+</ol>
+<p>முழு கணக்கில்: 39 trades-இல் option +1,500 points; 0.5 கணக்கு +1,374. Option = Nifty-இன் 0.55 மடங்கு.</p>
+
+<h2>வரம்புகள் — நேர்மையாக</h2>
+<p>இந்தப் பிரிப்பு ஒரு model கணக்கு; உண்மையான option points மட்டுமே அளவீடு.</p>
+<ol>
+<li><strong>8 வாரம், 39 trades மட்டுமே.</strong> வேறு காலத்தில் IV போக்கு வேறாக இருக்கலாம்.</li>
+<li><strong>Theta calendar நேரத்தில் (24 மணி, 365 நாள்) கணக்கிடப்பட்டது.</strong> வார இறுதி, இரவு நேர decay-ஐ சந்தை முன்கூட்டியே IV வழியாக விலை வைக்கலாம். அதனால் theta, IV இரண்டுக்கும் இடையேயான பிரிவு துல்லியமானது அல்ல. இரண்டையும் சேர்த்தாலும் (−420) gamma (+473)-வைவிட குறைவு.</li>
+<li><strong>மீதி +84 points.</strong> அதில் பெரும்பகுதி 15-Oct (+32), 20-Nov (+25) ஆகிய இரண்டு நாட்களில் வந்தது. Dhan IV-க்கும் Black-Scholes-க்கும் உள்ள வேறுபாடு இதில் அடங்கும்.</li>
+<li><strong>13-Oct trade சேரவில்லை.</strong> 14:50 option candle இல்லை.</li>
+</ol>
+
+<h2>முடிவுரை</h2>
+<p>"14:50 வரை வைத்தால் theta அழிக்கும்" என்ற பயத்துக்கு இந்த 8 வார live data-வில் ஆதாரம் இல்லை. Trend நாட்களில் gamma, theta-வைவிட பல மடங்கு கொடுத்தது. Option buyer கவனிக்க வேண்டியது theta-வை விட IV-ஐத்தான்.</p>
+<p><strong>கல்வி நோக்கத்திற்கு மட்டும்.</strong> இது முதலீட்டு ஆலோசனை அல்ல. Entry, target, stop-loss எதுவும் வழங்கப்படவில்லை. ஆசிரியர் SEBI-யில் பதிவு செய்யப்பட்டவர் அல்ல. கடந்த முடிவுகள் எதிர்கால லாபத்துக்கு உத்தரவாதம் அல்ல. Derivatives trading-ல் மூலதனம் முழுவதும் இழக்கக்கூடும்.</p>
+<p>Math by Thomas — Pure Facts — No Magic, Just Records.</p>
+
+</article>
+</main>
+<div class="wrap tvbf-wrap"><p class="bf bf-small"><a href="https://www.tradingview.com/black-friday/?aff_id=152629&amp;utm_source=creative&amp;utm_lang=EN" target="_blank" rel="sponsored noopener"><img src="https://s3.tradingview.com/pub/referrals/creatives/BF/EN/300x250InlineRectangle.jpg" srcset="https://s3.tradingview.com/pub/referrals/creatives/BF/EN/300x250InlineRectangle.jpg 1x, https://s3.tradingview.com/pub/referrals/creatives/BF/EN/600x500InlineRectangle.jpg 2x" width="300" height="250" alt="TradingView Black Friday - up to 80% off (affiliate link)" loading="lazy"></a><span class="bf-note">Affiliate link · TradingView pays Math by Thomas a commission; your price does not change.</span></p></div>
+<footer class="wrap">
+  <nav><a href="5-fingers.html">5 Fingers</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+  <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
+  Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
+  <p class="disc">© 2026 Math by Thomas · India</p>
+</footer>
+</body>
+</html>
