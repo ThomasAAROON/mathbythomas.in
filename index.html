@@ -345,6 +345,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
     <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
     <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
     Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
+    <p class="disc" id="visits" hidden>👁 Website visits: <b id="visits-n"></b> <span style="opacity:.75">(counted from 1 Dec 2026)</span></p>
     <p class="disc">© 2026 Math by Thomas · India</p>
   </div>
 </footer>
@@ -452,5 +453,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 </script>
 <button class="themebtn" id="themebtn" type="button"></button>
 <script>(function(){var h=document.documentElement,b=document.getElementById("themebtn");function s(){b.textContent=h.dataset.theme==="dark"?"☀ Light":"🌙 Dark"}b.onclick=function(){if(h.dataset.theme==="dark"){delete h.dataset.theme}else{h.dataset.theme="dark"}try{localStorage.setItem("mbt-theme",h.dataset.theme==="dark"?"dark":"light")}catch(e){}s()};s()})();</script>
+<script data-goatcounter="https://mathbythomas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){fetch("https://mathbythomas.goatcounter.com/counter/TOTAL.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d||!d.count)return;document.getElementById("visits-n").textContent=d.count;document.getElementById("visits").hidden=false}).catch(function(){})})();</script>
 </body>
 </html>
