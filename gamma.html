@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>காமா (Gamma) — அடிப்படையிலிருந்து மேம்பட்ட Trading வரை — Math by Thomas</title>
+<meta name="description" content="Option Gamma பற்றிய தமிழ்ப் பாடநூல்: வரையறை, Black-Scholes சூத்திரம், strike / expiry / IV விளைவு, Gamma vs Theta, எங்கள் 62 Nifty trade-களின் Gamma பிரிப்பு, expiry நாள், GEX, gamma scalping, பயிற்சிக் கேள்விகள்.">
+<meta property="og:title" content="காமா (Gamma) — அடிப்படையிலிருந்து மேம்பட்ட Trading வரை — Math by Thomas">
+<meta property="og:description" content="Option Gamma பற்றிய தமிழ்ப் பாடநூல்: வரையறை, Black-Scholes சூத்திரம், strike / expiry / IV விளைவு, Gamma vs Theta, எங்கள் 62 Nifty trade-களின் Gamma பிரிப்பு, expiry நாள், GEX, gamma scalping, பயிற்சிக் கேள்விகள்.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathbythomas.in/gamma.html">
+<meta property="og:image" content="https://mathbythomas.in/scorecard-2026-10-12.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="read.css?v=1">
+<script>try{if(localStorage.getItem("mbt-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+
+<style>.formula{margin:14px 0;padding:12px 16px;border-left:3px solid var(--gold);background:rgba(127,127,127,.08);font-family:"Noto Sans",monospace;font-size:1.05em;line-height:1.9;overflow-x:auto}</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="logo.svg" width="46" height="46" alt=""><b>Math by Thomas</b></a>
+  <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
+</header>
+<div class="wrap tvbf-wrap"><p class="bf"><a href="https://www.tradingview.com/cyber-monday/?aff_id=152629&amp;utm_source=creative&amp;utm_lang=EN" target="_blank" rel="sponsored noopener"><picture><source media="(max-width:600px)" srcset="tv-cm-300x250.jpg 1x, tv-cm-600x500.jpg 2x" width="300" height="250"><img src="tv-cm-728x90.jpg" srcset="tv-cm-728x90.jpg 1x, tv-cm-1456x180.jpg 2x" width="728" height="90" alt="TradingView Cyber Monday - up to 80% off (affiliate link)" loading="lazy"></picture></a></p>
+    <div class="bf-promo"><a href="https://www.tradingview.com/cyber-monday/?aff_id=152629&amp;utm_source=website_strip" target="_blank" rel="sponsored noopener"><span class="bf-p1">🔥 TradingView Cyber Monday</span><span class="bf-p2">Up to <b>80% off</b> annual plans · <b>+1 month free</b> · <b>$15 coupon</b> via our link</span><span class="bf-p3 ta">80% வரை தள்ளுபடி · 1 மாதம் இலவசம் · நம் link மூலம் $15 coupon · 2-Dec மதியம் 1:30 வரை</span><span class="bf-btn">Grab the offer →</span></a></div></div>
+
+<main class="wrap">
+<article class="doc">
+  <div class="hero" style="padding-bottom:0">
+    <p class="ta"><a href="articles.html">← Articles</a> · Options பாடநூல்</p>
+    <h1>காமா (Gamma) — அடிப்படையிலிருந்து மேம்பட்ட Trading வரை</h1>
+    <p class="lead">Option Greeks-இல் Gamma — அடிப்படை வரையறை முதல் trading பயன்பாடு வரை, Nifty எண் உதாரணங்களுடன்</p>
+    <p class="ta">Thomas Aaroon · 1 December 2026 · தமிழ்</p>
+  </div>
+
+<h2>1. அறிமுகம்: ஏன் Gamma?</h2>
+<p>Option விலை Nifty-யுடன் நேர்கோட்டில் நகர்வதில்லை. Nifty 100 points ஏறும்போது ஒரு ATM call 52 points மட்டும் ஏறலாம்; அடுத்த 100 points ஏறும்போது அதே call 60 points-க்கு மேல் ஏறலாம். இந்த "வளைவை" அளக்கும் எண்தான் Gamma.</p>
+<p>Option buyer-க்கு Gamma என்பது பெரிய நகர்வுகளில் கிடைக்கும் கூடுதல் லாபத்தின் ஆதாரம். Option seller-க்கு அது பெரிய நகர்வுகளில் வரும் கூடுதல் நஷ்டத்தின் ஆதாரம். Expiry நாளில் Nifty திடீரென்று பல நூறு points நகர்வதும், premium சில நிமிடங்களில் பல மடங்காவதும் Gamma-வின் விளைவுதான்.</p>
+<p>இந்தப் பாடம் Gamma-வை அடிப்படை வரையறையிலிருந்து தொடங்கி, அதன் கணிதம், அது எதைப் பொறுத்து மாறுகிறது, Theta-வுடன் அதன் போட்டி, எங்கள் Nifty data-வில் அதன் உண்மையான பங்கு, expiry நாள், dealer gamma, இறுதியாக trading-இல் அதை எப்படிப் பயன்படுத்துவது என்பது வரை படிப்படியாக விளக்குகிறது. எல்லா எண் உதாரணங்களும் Nifty 25,800, ஆண்டு வட்டி 6% என்ற அடிப்படையில் Black-Scholes மாதிரியில் கணக்கிடப்பட்டவை.</p>
+<h2>2. முன்தேவை: Option, Premium, Delta</h2>
+<p>Gamma-வைப் புரிந்துகொள்ள மூன்று அடிப்படைச் சொற்கள் தெரிய வேண்டும்.</p>
+<p><strong>Option.</strong> ஒரு குறிப்பிட்ட விலையில் (strike) ஒரு குறிப்பிட்ட தேதி வரை (expiry) Nifty-ஐ வாங்கும் உரிமை call (CE — Call European), விற்கும் உரிமை put (PE — Put European). வாங்குபவர் (buyer) உரிமைக்கு ஒரு விலை கொடுக்கிறார்; விற்பவர் (seller) அந்த விலையைப் பெற்றுக்கொண்டு கடமையை ஏற்கிறார்.</p>
+<p><strong>Premium.</strong> அந்த உரிமையின் சந்தை விலை. Premium இரண்டு பகுதிகளால் ஆனது: intrinsic value (இப்போதே exercise செய்தால் கிடைக்கும் மதிப்பு) மற்றும் time value (expiry வரை விலை சாதகமாக நகரும் வாய்ப்பின் மதிப்பு). ATM (At The Money — strike ≈ இன்றைய விலை) option-இன் premium முழுவதும் time value.</p>
+<p><strong>Delta (Δ).</strong> Nifty 1 point நகர்ந்தால் option premium எத்தனை points நகரும் என்பது. ATM call-இன் delta சுமார் 0.5; ஆழமான ITM (In The Money) call-இன் delta 1-ஐ நெருங்கும்; தொலைவான OTM (Out of The Money) call-இன் delta 0-ஐ நெருங்கும். Put-இன் delta எதிர்மறை (0 முதல் −1 வரை). Delta-வை "option-க்குள் இருக்கும் Nifty-இன் அளவு" என்றும் படிக்கலாம்: delta 0.5 என்றால், அந்த option இப்போது அரை Nifty போல நடந்துகொள்கிறது.</p>
+<p>முக்கியமான விஷயம்: delta நிலையான எண் அல்ல. Nifty நகரும்போது delta-வும் மாறுகிறது. அந்த மாற்றத்தின் வேகமே Gamma.</p>
+<h2>3. Gamma என்றால் என்ன?</h2>
+<p><strong>வரையறை:</strong> Nifty 1 point நகரும்போது option-இன் delta எவ்வளவு மாறுகிறது என்பதே Gamma (Γ). Delta என்பது premium-இன் வேகம் என்றால், Gamma என்பது அந்த வேகம் மாறும் விகிதம்.</p>
+<p><strong>அலகு:</strong> "ஒரு Nifty point-க்கு delta மாற்றம்". Nifty-இல் இந்த எண் மிகச் சிறியது (உதாரணமாக 0.00142). அதனால் பழக்கமாக 100 points-க்கு மாற்றிப் பார்ப்போம்: Γ = 0.00142 என்றால், Nifty 100 points நகர்ந்தால் delta சுமார் 0.142 மாறும்.</p>
+<p><strong>எண் உதாரணம்.</strong> Nifty 25,800, expiry-க்கு 3 நாள், IV 12%, 25,800 CE (ATM):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>நிலை</th>
+<th>Nifty</th>
+<th>Delta (தோராயம்)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>தொடக்கம்</td>
+<td>25,800</td>
+<td>0.52</td>
+</tr>
+<tr>
+<td>+100 points</td>
+<td>25,900</td>
+<td>≈ 0.66</td>
+</tr>
+<tr>
+<td>−100 points</td>
+<td>25,700</td>
+<td>≈ 0.38</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gamma 0.00142 என்பதால், ஒவ்வொரு 100 points-க்கும் delta சுமார் 0.14 மாறுகிறது. Nifty ஏறும்போது call-இன் delta கூடுகிறது (option இன்னும் அதிகமாக Nifty போல நடக்கிறது); இறங்கும்போது குறைகிறது (option குறைவாக நடக்கிறது). இதுதான் Gamma-வின் சாரம்: <strong>long option-இல் லாபப் பக்கம் வேகம் கூடுகிறது, நஷ்டப் பக்கம் வேகம் குறைகிறது.</strong></p>
+<p>Call, put இரண்டுக்கும் ஒரே strike, ஒரே expiry என்றால் Gamma ஒன்றுதான். Option வாங்குபவரின் Gamma எப்போதும் நேர்மறை (long gamma); விற்பவரின் Gamma எதிர்மறை (short gamma).</p>
+<h2>4. Gamma சூத்திரம் (Black-Scholes)</h2>
+<p>Black-Scholes மாதிரியில் call, put இரண்டுக்கும் Gamma ஒரே சூத்திரம்:</p>
+<div class="formula">Γ = φ(d1) ÷ (S · σ · √T)<br>d1 = [ ln(S/K) + (r + σ²/2) · T ] ÷ (σ · √T)<br>φ(x) = e<sup>−x²/2</sup> ÷ √(2π)</div>
+
+<p>இங்கே:</p>
+<ul>
+<li><strong>S</strong> = Nifty தற்போதைய விலை</li>
+<li><strong>K</strong> = strike விலை</li>
+<li><strong>σ</strong> = Implied Volatility (IV), ஆண்டு அளவில், தசம எண்ணாக (12% → 0.12)</li>
+<li><strong>T</strong> = expiry வரை உள்ள காலம், ஆண்டுகளில் (3 நாள் → 3/365)</li>
+<li><strong>r</strong> = வட்டி விகிதம் (இங்கே 6%)</li>
+<li><strong>φ</strong> = standard normal density; d1 = 0 என்றால் அதிகபட்சம் 0.3989</li>
+</ul>
+<h3>படிப்படியான கணக்கு</h3>
+<p>S = 25,800, K = 25,800, σ = 0.12, T = 3/365 = 0.00822, r = 0.06.</p>
+<ol>
+<li>√T = √0.00822 = 0.0907</li>
+<li>σ√T = 0.12 × 0.0907 = 0.01088</li>
+<li>d1 = [ln(1) + (0.06 + 0.0072) × 0.00822] ÷ 0.01088 = 0.000552 ÷ 0.01088 = 0.051</li>
+<li>φ(0.051) = 0.3989 × e^(−0.0013) = 0.3984</li>
+<li>Γ = 0.3984 ÷ (25,800 × 0.01088) = 0.3984 ÷ 280.7 = <strong>0.00142</strong></li>
+</ol>
+<h3>சூத்திரம் சொல்லும் மூன்று விதிகள்</h3>
+<ol>
+<li><strong>ATM-ல் Gamma அதிகம்.</strong> S = K என்றால் d1 ≈ 0, அப்போது φ(d1) அதிகபட்சம். Strike விலையிலிருந்து தூரம் போகப் போக d1 பெரிதாகி, φ(d1) வேகமாகக் குறைகிறது.</li>
+<li><strong>Expiry நெருங்க ATM Gamma கூடுகிறது.</strong> வகுத்தியில் √T உள்ளது. T நான்கில் ஒரு பங்கானால், ATM Gamma இரண்டு மடங்காகும் (1 நாள்: 0.00246; 6 மணி நேரம்: 0.00492).</li>
+<li><strong>IV குறைந்தால் ATM Gamma கூடுகிறது.</strong> வகுத்தியில் σ உள்ளது. அமைதியான சந்தையில் ATM option-ன் delta வேகமாக மாறும்.</li>
+</ol>
+<p>குறிப்பு: இந்தச் சூத்திரம் ஒரு மாதிரி. உண்மைச் சந்தையில் strike-க்கு strike IV வேறுபடும் (skew), அதனால் broker காட்டும் Gamma சிறிது வேறுபடலாம். கருத்துகள் மாறுவதில்லை.</p>
+<h2>5. Gamma-வை மாற்றும் மூன்று காரணிகள்</h2>
+<p>எல்லா அட்டவணைகளும்: Nifty 25,800, r = 6%, Black-Scholes கணக்கு.</p>
+<h3>5.1 Expiry வரை உள்ள நாட்கள் (ATM 25,800, IV 12%)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>நாட்கள்</th>
+<th>Premium</th>
+<th>Delta</th>
+<th>Gamma</th>
+<th>Theta / நாள்</th>
+<th>Vega</th>
+<th>Break-even நகர்வு / நாள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>420.3</td>
+<td>0.564</td>
+<td>0.00044</td>
+<td>−8.1</td>
+<td>29.1</td>
+<td>192</td>
+</tr>
+<tr>
+<td>7</td>
+<td>186.2</td>
+<td>0.531</td>
+<td>0.00093</td>
+<td>−14.4</td>
+<td>14.2</td>
+<td>176</td>
+</tr>
+<tr>
+<td>3</td>
+<td>118.4</td>
+<td>0.520</td>
+<td>0.00142</td>
+<td>−20.8</td>
+<td>9.3</td>
+<td>171</td>
+</tr>
+<tr>
+<td>1</td>
+<td>66.8</td>
+<td>0.512</td>
+<td>0.00246</td>
+<td>−34.5</td>
+<td>5.4</td>
+<td>167</td>
+</tr>
+<tr>
+<td>0.25 (கடைசி 6 மணி)</td>
+<td>32.9</td>
+<td>0.506</td>
+<td>0.00492</td>
+<td>−66.8</td>
+<td>2.7</td>
+<td>165</td>
+</tr>
+</tbody>
+</table></div>
+<p>கவனிக்க வேண்டியவை:</p>
+<ul>
+<li>30 நாளிலிருந்து 3 நாளுக்கு வரும்போது Gamma 3 மடங்குக்கு மேல் கூடுகிறது. அதே நேரம் theta 2.5 மடங்கு கூடுகிறது.</li>
+<li>Vega (IV 1% மாறினால் premium மாற்றம்) எதிர் திசையில் போகிறது: நீண்ட expiry option-ல் IV ஆபத்து அதிகம், குறுகிய expiry option-ல் Gamma ஆபத்து அதிகம்.</li>
+<li>"Break-even நகர்வு" (பிரிவு 7-ல் விளக்கம்) எல்லா expiry-க்கும் ஏறக்குறைய ஒன்றே, 165–192 points. அதாவது Gamma கூடுவது இலவசம் அல்ல; theta அதற்கான விலை.</li>
+</ul>
+<h3>5.2 Strike (Expiry 3 நாள், IV 12%, Call)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Strike</th>
+<th>நிலை</th>
+<th>Premium</th>
+<th>Delta</th>
+<th>Gamma</th>
+<th>Theta / நாள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25,400</td>
+<td>ITM 400</td>
+<td>421.0</td>
+<td>0.931</td>
+<td>0.00047</td>
+<td>−10.1</td>
+</tr>
+<tr>
+<td>25,600</td>
+<td>ITM 200</td>
+<td>248.6</td>
+<td>0.778</td>
+<td>0.00106</td>
+<td>−17.2</td>
+</tr>
+<tr>
+<td>25,800</td>
+<td>ATM</td>
+<td>118.4</td>
+<td>0.520</td>
+<td>0.00142</td>
+<td>−20.8</td>
+</tr>
+<tr>
+<td>26,000</td>
+<td>OTM 200</td>
+<td>42.7</td>
+<td>0.255</td>
+<td>0.00114</td>
+<td>−16.1</td>
+</tr>
+<tr>
+<td>26,200</td>
+<td>OTM 400</td>
+<td>11.1</td>
+<td>0.086</td>
+<td>0.00056</td>
+<td>−7.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Gamma ATM-ல் உச்சம்; இரு பக்கமும் மணி வடிவில் குறைகிறது. ஆழமான ITM option ஏறக்குறைய futures போல நடக்கிறது (delta 0.93, Gamma குறைவு). ஆழமான OTM option-க்கு delta-வும் Gamma-வும் குறைவு.</p>
+<h3>5.3 OTM option-ல் நேரத்தின் விளைவு (26,200 CE, IV 12%)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>நாட்கள்</th>
+<th>Premium</th>
+<th>Delta</th>
+<th>Gamma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>46.93</td>
+<td>0.198</td>
+<td>0.000649</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11.10</td>
+<td>0.086</td>
+<td>0.000561</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.41</td>
+<td>0.008</td>
+<td>0.000132</td>
+</tr>
+</tbody>
+</table></div>
+<p>ATM-க்கு நேர்மாறாக, OTM option-ன் Gamma expiry நெருங்க <strong>குறைகிறது</strong>. கடைசி நாளில் 400 points தொலைவிலுள்ள strike-க்கு Gamma ஏறக்குறைய பூஜ்யம். "மலிவான OTM-ல் பெரிய Gamma கிடைக்கும்" என்பது தவறான நம்பிக்கை; Nifty அந்த strike அருகே வந்தால் மட்டுமே Gamma உயிர் பெறும்.</p>
+<h3>5.4 IV (ATM 25,800, Expiry 3 நாள்)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>IV</th>
+<th>Premium</th>
+<th>Gamma</th>
+<th>Theta / நாள்</th>
+<th>Break-even நகர்வு / நாள்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10%</td>
+<td>99.8</td>
+<td>0.00170</td>
+<td>−17.7</td>
+<td>144</td>
+</tr>
+<tr>
+<td>12%</td>
+<td>118.4</td>
+<td>0.00142</td>
+<td>−20.8</td>
+<td>171</td>
+</tr>
+<tr>
+<td>15%</td>
+<td>146.4</td>
+<td>0.00114</td>
+<td>−25.5</td>
+<td>212</td>
+</tr>
+<tr>
+<td>20%</td>
+<td>193.0</td>
+<td>0.00085</td>
+<td>−33.2</td>
+<td>279</td>
+</tr>
+</tbody>
+</table></div>
+<p>IV உயர்ந்தால் premium கூடுகிறது, Gamma குறைகிறது, theta கூடுகிறது. எனவே IV அதிகமான நாட்களில் option வாங்குபவர் லாபம் பெற Nifty மிகப் பெரிய நகர்வு செய்ய வேண்டும்.</p>
+<h2>6. Gamma-வும் லாப நஷ்டமும் (P&amp;L)</h2>
+<p>ஒரு சிறிய நேரத்தில் option premium மாற்றத்தை Greeks மூலம் இப்படிப் பிரிக்கலாம் (Taylor விரிவாக்கம்):</p>
+<div class="formula">ΔP ≈ Δ · dS + ½ · Γ · dS² + θ · dt + vega · dσ</div>
+
+<ul>
+<li><strong>Δ·dS</strong> — நேர்கோட்டுப் பகுதி. Nifty நகர்வின் திசையைப் பொறுத்தது.</li>
+<li><strong>½·Γ·dS²</strong> — Gamma பகுதி. dS² எப்போதும் நேர்மறை, எனவே long option-க்கு இந்தப் பகுதி <strong>எந்தத் திசையில் நகர்ந்தாலும்</strong> லாபம். நகர்வு இரட்டிப்பானால் இந்தப் பகுதி நான்கு மடங்காகும்.</li>
+<li><strong>θ·dt</strong> — நேரம் கழிவதால் இழப்பு (long option-க்கு).</li>
+<li><strong>vega·dσ</strong> — IV மாற்றத்தின் விளைவு.</li>
+</ul>
+<h3>6.1 எண் உதாரணம் (ATM 25,800 CE, 3 நாள், IV 12%, உடனடி நகர்வு)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Nifty நகர்வு</th>
+<th>Delta பகுதி</th>
+<th>Gamma பகுதி</th>
+<th>மொத்த premium மாற்றம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>+100</td>
+<td>+52.0</td>
+<td>+7.1</td>
+<td>+59.0</td>
+</tr>
+<tr>
+<td>+200</td>
+<td>+104.0</td>
+<td>+28.4</td>
+<td>+130.9</td>
+</tr>
+<tr>
+<td>−100</td>
+<td>−52.0</td>
+<td>+7.1</td>
+<td>−45.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>(மொத்தத்தில் சிறிய வேறுபாடு உயர் வரிசை Greeks காரணமாக.)</p>
+<p>முக்கிய விளைவு: +100-ல் லாபம் 59, −100-ல் நஷ்டம் 45. லாபமும் நஷ்டமும் சமமாக இல்லை. இந்தச் சமமின்மையே Gamma. +200-ல் Gamma பகுதி 28.4, அதாவது +100-ன் நான்கு மடங்கு.</p>
+<h3>6.2 Long gamma, short gamma</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Long gamma (option வாங்குபவர்)</th>
+<th>Short gamma (option விற்பவர்)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>பெரிய நகர்வு</td>
+<td>லாபம் வேகமாகக் கூடுகிறது</td>
+<td>நஷ்டம் வேகமாகக் கூடுகிறது</td>
+</tr>
+<tr>
+<td>அமைதியான நாள்</td>
+<td>theta இழப்பு</td>
+<td>theta வருமானம்</td>
+</tr>
+<tr>
+<td>அதிகபட்ச நஷ்டம்</td>
+<td>செலுத்திய premium</td>
+<td>வரம்பில்லை (hedge இல்லையெனில்)</td>
+</tr>
+<tr>
+<td>delta நடத்தை</td>
+<td>சாதகமான திசையில் delta கூடுகிறது</td>
+<td>பாதகமான திசையில் delta கூடுகிறது</td>
+</tr>
+</tbody>
+</table></div>
+<p>Short gamma நிலையில் Nifty எதிராக நகரும்போது, நிலை தானாகவே பெரிதாகிறது. விற்பவர்களின் பெரிய நஷ்டங்கள் பெரும்பாலும் இப்படித்தான் ஏற்படுகின்றன.</p>
+<h2>7. Gamma-வும் Theta-வும்: ஒரே நாணயத்தின் இரு பக்கங்கள்</h2>
+<p>அட்டவணை 5.1-ல் Gamma கூடும்போது theta-வும் கூடுவதைப் பார்த்தோம். இது தற்செயல் அல்ல. Delta-hedge செய்யப்பட்ட option-க்கு (IV மாறாமல், r சிறியது என்று எடுத்தால்) Black-Scholes தரும் உறவு:</p>
+<div class="formula">θ ≈ −½ · Γ · S² · σ²</div>
+
+<p>அதாவது, ஒரு நாளுக்கான theta இழப்பும், ஒரு நாளில் "சாதாரணமாக" எதிர்பார்க்கப்படும் நகர்வில் Gamma தரும் லாபமும் ஒன்றுக்கொன்று சமம். சந்தை IV மூலம் Gamma-வுக்கு சரியான விலையை நிர்ணயிக்கிறது.</p>
+<h3>7.1 Break-even நகர்வு</h3>
+<p>Gamma லாபம் theta இழப்புக்குச் சமமாகும் Nifty நகர்வு:</p>
+<div class="formula">½ · Γ · x² = |θ| &nbsp;⇒&nbsp; x = √(2|θ| ÷ Γ) ≈ S · σ · √dt</div>
+
+<p>ATM, 3 நாள், IV 12%: x = √(2 × 20.8 ÷ 0.00142) = √29,296 ≈ <strong>171 points</strong>.</p>
+<p>சரிபார்ப்பு: S·σ·√(1/365) = 25,800 × 0.12 × 0.0523 ≈ 162 points. இது IV 12% குறிக்கும் ஒரு நாள் 1-standard deviation (1-SD) நகர்வு. இரண்டும் அருகருகே உள்ளன (வேறுபாடு r மற்றும் வட்டமிடல் காரணமாக).</p>
+<h3>7.2 முக்கிய விதி: Realized vs Implied</h3>
+<ul>
+<li><strong>Implied Volatility (IV)</strong>: option விலைக்குள் சந்தை எதிர்பார்க்கும் நகர்வு.</li>
+<li><strong>Realized Volatility (RV)</strong>: Nifty உண்மையில் நகர்ந்த அளவு.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>நிலை</th>
+<th>Option வாங்குபவர் (long gamma)</th>
+<th>Option விற்பவர் (short gamma)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RV &gt; IV</td>
+<td>லாபம்</td>
+<td>நஷ்டம்</td>
+</tr>
+<tr>
+<td>RV = IV</td>
+<td>ஏறக்குறைய பூஜ்யம் (செலவு கழித்து நஷ்டம்)</td>
+<td>ஏறக்குறைய பூஜ்யம்</td>
+</tr>
+<tr>
+<td>RV &lt; IV</td>
+<td>நஷ்டம்</td>
+<td>லாபம்</td>
+</tr>
+</tbody>
+</table></div>
+<p>இதுதான் option trading-ன் அடிப்படைக் கணக்கு. திசையைச் சரியாகக் கணித்தாலும், நகர்வு IV எதிர்பார்த்ததைவிடச் சிறியதாக இருந்தால் வாங்குபவர் நஷ்டம் அடையலாம். உதாரணமாக, 3 நாள் ATM call வாங்கி, Nifty நாள் முழுதும் +60 points மட்டும் மெதுவாக ஏறினால்: delta லாபம் ≈ 31, Gamma லாபம் ≈ 2.6, theta இழப்பு ≈ 20.8. லாபம் உண்டு, ஆனால் Nifty நகர்வின் பாதியைவிடக் குறைவு.</p>
+<h3>7.3 நகர்வின் வேகமும் முக்கியம்</h3>
+<p>Gamma லாபம் dS² அடிப்படையில் இருப்பதால், அதே 150 points நகர்வு 30 நிமிடத்தில் நடந்தால், theta குறைவாகக் கழிந்திருக்கும்; லாபம் அதிகம். அதே நகர்வு முழு நாளில் நடந்தால் theta முழுதும் கழியும். அதனால் option வாங்குபவருக்கு <strong>வேகமான trend நாட்கள்</strong> சாதகம்; மெதுவான, பக்கவாட்டு (rotational) நாட்கள் பாதகம்.</p>
+<h2>8. நம் தரவில் Gamma: உண்மை trade-களின் பிரிப்பு</h2>
+<p>கோட்பாட்டை நம் சொந்த trade-களில் சோதித்தோம். 2025–26-இல் trend நாட்களில் எடுக்கப்பட்ட 62 intraday option trade-களின் (ATM, weekly expiry) premium மாற்றத்தை Greeks வாரியாகப் பிரித்தோம்.</p>
+<h3>8.1 மொத்தப் பிரிப்பு (62 trades, option points)</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>பகுதி</th>
+<th>மொத்தம்</th>
+<th>ஒரு trade-க்கு சராசரி</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gamma</td>
+<td>+588</td>
+<td>+9.5</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td>−224</td>
+<td>−3.6</td>
+</tr>
+<tr>
+<td>IV மாற்றம் (vega)</td>
+<td>−566</td>
+<td>−9.1</td>
+</tr>
+</tbody>
+</table></div>
+<h3>8.2 இதிலிருந்து கற்றவை</h3>
+<ol>
+<li><strong>Gamma உண்மையில் வேலை செய்கிறது.</strong> Trend நாளில் ஒரு trade-க்கு சராசரி +9.5 points Gamma-விலிருந்து வந்தது. Delta நுழைவில் சுமார் 0.51, வெளியேறும்போது சுமார் 0.65 வரை உயர்ந்தது.</li>
+<li><strong>Theta எதிர்பார்த்ததைவிடக் குறைவு.</strong> Intraday-இல் சில மணி நேரம் மட்டும் வைத்திருப்பதால் theta இழப்பு −3.6 மட்டுமே.</li>
+<li><strong>பெரிய எதிரி IV.</strong> Nifty ஏறும் trend நாளில் IV பொதுவாகக் குறைகிறது. அதனால் −9.1 இழப்பு. Gamma தந்த லாபத்தின் பெரும்பகுதியை IV குறைவு எடுத்துக்கொண்டது.</li>
+<li><strong>Option/Nifty விகிதம்.</strong> இந்த trend நாட்களில் option நகர்வு Nifty நகர்வின் சுமார் 0.50 மடங்கு மட்டுமே (live சராசரி 0.55). அதாவது Nifty-இல் 100 points பிடித்தால் ATM option-இல் சுமார் 50–55 points.</li>
+<li><strong>BE (break-even) exit-இன் விலை.</strong> Nifty-இல் stop entry-க்கு நகர்ந்து BE-இல் வெளியேறும் trade-கள் option-இல் பூஜ்யம் அல்ல; சராசரி −6.6 option points. காரணம்: theta, IV, spread.</li>
+</ol>
+<h3>8.3 நடைமுறைப் பொருள்</h3>
+<p>Option வாங்கும் trader-க்கு Gamma ஒரு நண்பன், ஆனால் தனியாக வருவதில்லை. அதனுடன் theta-வும் IV-வும் வருகின்றன. Nifty-இல் கணக்கிட்ட லாபத்தைப் பாதியாக்கி, ஒவ்வொரு trade-க்கும் சில points செலவைக் கழித்தால்தான் option-இல் உண்மையான எதிர்பார்ப்பு கிடைக்கும்.</p>
+<h2>9. Expiry நாள் Gamma (0DTE)</h2>
+<p>Expiry நாளில் மீதமுள்ள காலம் சில மணி நேரம் மட்டுமே. அதனால் இந்த நாளில் Gamma மிகத் தீவிரமாக நடக்கிறது. 0DTE (Zero Days To Expiry) என்பது அன்றே expire ஆகும் option.</p>
+<h3>9.1 ATM Gamma உச்சம்</h3>
+<p>கடைசி 6 மணி நேரத்தில் ATM Gamma 0.00492 (3 நாள் option-ஐவிட 3.5 மடங்கு). Nifty 50 points நகர்ந்தாலே delta சுமார் 0.25 மாறுகிறது. இதன் விளைவுகள்:</p>
+<ul>
+<li>ATM premium சில நிமிடங்களில் இரட்டிப்பாகவோ பாதியாகவோ ஆகலாம்.</li>
+<li>Delta 0.5-இலிருந்து 0.9 அல்லது 0.1-க்கு விரைவாகச் செல்லும். Option "ஒன்று எல்லாம், அல்லது ஒன்றுமில்லை" நிலைக்குச் செல்கிறது.</li>
+<li>Theta ஒரு நாளுக்கு −66.8; அதாவது ஒவ்வொரு மணி நேரமும் premium-இன் பெரும்பகுதி கரைகிறது.</li>
+</ul>
+<h3>9.2 OTM Gamma சரிவு</h3>
+<p>பிரிவு 5.3-இல் பார்த்தபடி, expiry நாளில் 400 points தொலைவிலுள்ள OTM option-இன் Gamma 0.000132 மட்டுமே; premium 0.41. "₹1-க்கு வாங்கி, Nifty பெரிதாக நகர்ந்தால் 10 மடங்கு" என்ற கணக்கு அரிதாகவே நடக்கிறது. அந்த strike-ஐ அடைய Nifty முதலில் 300–400 points நகர வேண்டும்; அதுவரை Gamma கிட்டத்தட்ட பூஜ்யம்.</p>
+<h3>9.3 Pin risk</h3>
+<p>Expiry நேரத்தில் Nifty ஒரு strike அருகே இருந்தால், அந்த strike-இன் option ITM ஆகுமா OTM ஆகுமா என்பது கடைசி சில points-இல் தீர்மானிக்கப்படுகிறது. இதுவே pin risk. Short gamma நிலைகளுக்கு இது அபாயகரமானது: கடைசி 15 நிமிடத்தில் 30 points நகர்வு கூட பெரிய நஷ்டமாக மாறலாம்.</p>
+<h3>9.4 Expiry நாள் விதிகள் (கல்வி நோக்கில்)</h3>
+<ol>
+<li>Expiry நாளில் option வாங்கினால், ஒரு position-க்கு ஏற்கும் நஷ்டத்தை premium அளவிலேயே வரையறுக்கவும்.</li>
+<li>Theta வேகம் காரணமாக, நகர்வு வராவிட்டால் நீண்ட நேரம் காத்திருக்க வேண்டாம்.</li>
+<li>Expiry நாளில் naked short option தவிர்க்கவும்; Gamma உச்சத்தில் இருப்பதால் ஒரு திடீர் நகர்வு பல நாள் வருமானத்தை அழிக்கலாம்.</li>
+</ol>
+<h2>10. மேம்பட்ட நிலை: Dealer Gamma மற்றும் GEX</h2>
+<p>இதுவரை ஒரு trader-இன் சொந்த Gamma பற்றிப் பார்த்தோம். இப்போது முழு சந்தையின் Gamma.</p>
+<h3>10.1 Dealer என்பவர் யார்?</h3>
+<p>Option-களை விற்று, அதன் delta-வை futures மூலம் hedge செய்யும் பெரிய நிறுவனங்கள் (market maker, proprietary desk) இங்கே "dealer" எனப்படுகின்றனர். அவர்கள் திசையில் பந்தயம் கட்டுவதில்லை; delta-வை பூஜ்யத்தருகே வைக்க தொடர்ந்து futures வாங்குகின்றனர் அல்லது விற்கின்றனர்.</p>
+<h3>10.2 GEX (Gamma Exposure)</h3>
+<p>ஒவ்வொரு strike-க்கும் Open Interest (OI) × Gamma × lot அளவு × S² × 0.01 என்று கணக்கிட்டு, call-களை ஒரு குறியிலும் put-களை எதிர்க் குறியிலும் கூட்டினால் வருவது GEX. இது "Nifty 1% நகர்ந்தால் dealer-கள் எவ்வளவு மதிப்புக்கு futures வாங்க/விற்க வேண்டும்" என்பதன் மதிப்பீடு.</p>
+<p>இந்தக் கணக்கில் ஒரு அனுமானம் உள்ளது: call-களை dealer விற்றிருக்கிறார், put-களை dealer வாங்கியிருக்கிறார் (அல்லது இதற்கு நேர்மாறு). உண்மையில் யார் எதை வைத்திருக்கிறார் என்பது பொதுத் தரவில் தெரியாது. எனவே GEX ஒரு மதிப்பீடு மட்டுமே.</p>
+<h3>10.3 இரண்டு நிலைகள்</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Positive gamma (dealer long gamma)</th>
+<th>Negative gamma (dealer short gamma)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nifty ஏறும்போது dealer</td>
+<td>futures விற்கிறார்</td>
+<td>futures வாங்குகிறார்</td>
+</tr>
+<tr>
+<td>Nifty இறங்கும்போது dealer</td>
+<td>futures வாங்குகிறார்</td>
+<td>futures விற்கிறார்</td>
+</tr>
+<tr>
+<td>சந்தை மீதான விளைவு</td>
+<td>நகர்வைக் குறைக்கிறது</td>
+<td>நகர்வைப் பெரிதாக்குகிறது</td>
+</tr>
+<tr>
+<td>எதிர்பார்க்கும் நாள் வகை</td>
+<td>range, பக்கவாட்டு</td>
+<td>trend, வேகமான நகர்வு</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gamma flip</strong> என்பது மொத்த GEX பூஜ்யமாகும் Nifty நிலை. அதற்கு மேல் positive, கீழ் negative என்று பொதுவாகக் கருதப்படுகிறது.</p>
+<h3>10.4 எச்சரிக்கை</h3>
+<ul>
+<li>இந்திய சந்தையில் option விற்பனையில் பெரும்பகுதி retail மற்றும் prop trader-களிடம் உள்ளது; அமெரிக்க சந்தையின் "dealer hedging" மாதிரி இங்கே முழுமையாகப் பொருந்தும் என்று சொல்ல முடியாது.</li>
+<li>OI நாள் முடிவில் மட்டுமே அதிகாரபூர்வமாக வருகிறது; intraday-இல் GEX வேகமாக மாறுகிறது.</li>
+<li>நம் ஆய்வில், GEX-ஐ மட்டும் கொண்டு திசை signal உருவாக்கும் முயற்சி நிலையான பலன் தரவில்லை. அதனால் நம் கருவிகள் Market Profile மற்றும் Auction Market Theory (MP·AMT) அடிப்படையில் அமைந்துள்ளன. GEX-ஐ நாள் வகையின் பின்னணித் தகவலாக மட்டும் பார்க்கலாம்.</li>
+</ul>
+<h2>11. Trading-இல் Gamma-வைப் பயன்படுத்துவது</h2>
+<h3>11.1 Option வாங்குபவர்: strike, expiry தேர்வு</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>எதிர்பார்க்கும் நகர்வு</th>
+<th>பொருத்தமான தேர்வு</th>
+<th>காரணம்</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>அன்றே வேகமான பெரிய நகர்வு</td>
+<td>ATM, அருகிலுள்ள expiry; சில மணி நேரம் மட்டும்</td>
+<td>Gamma அதிகம்; theta இழப்பு குறைவாக இருக்க குறுகிய நேரம்</td>
+</tr>
+<tr>
+<td>சில நாட்களில் மெதுவான நகர்வு</td>
+<td>அடுத்த expiry, ATM அல்லது சிறிது ITM</td>
+<td>theta குறைவு, delta நிலையானது</td>
+</tr>
+<tr>
+<td>திசை உறுதி, அளவு தெரியாது</td>
+<td>ITM (delta 0.65–0.75)</td>
+<td>முதல் points-லிருந்தே லாபம்</td>
+</tr>
+<tr>
+<td>IV ஏற்கனவே உயர்வு</td>
+<td>வாங்குவதைத் தவிர், அல்லது spread</td>
+<td>premium அதிகம், Gamma குறைவு, IV குறைந்தால் இழப்பு</td>
+</tr>
+</tbody>
+</table></div>
+<p>ஆழமான OTM option-ஐ "லாட்டரி" போல வாங்குவது Gamma-வின் பார்வையில் தவறு (பிரிவு 5.3, 9.2).</p>
+<h3>11.2 Gamma scalping (உதாரணம்)</h3>
+<p>Gamma scalping என்பது long gamma position-ஐ futures மூலம் தொடர்ந்து delta-neutral ஆக வைத்து, நகர்விலிருந்து லாபம் எடுப்பது.</p>
+<p><strong>நிலை:</strong> Nifty 25,800. 25,800 straddle (CE + PE) வாங்குகிறோம், 3 நாள் expiry, IV 12%. ஒரு unit-க்கு: delta ≈ 0.52 − 0.48 = +0.04 (கிட்டத்தட்ட neutral), Gamma ≈ 2 × 0.00142 = 0.00284, theta ≈ −37 points/நாள்.</p>
+<ol>
+<li>Nifty 25,900-க்கு ஏறுகிறது. Straddle delta 0.00284 × 100 = +0.28 கூடுகிறது. Neutral ஆக்க 0.28 unit futures விற்கிறோம்.</li>
+<li>Nifty மீண்டும் 25,800-க்கு வருகிறது. Straddle (நேரத்தைத் தவிர) பழைய மதிப்புக்குத் திரும்புகிறது. Futures short-இல் லாபம் 0.28 × 100 = <strong>28 points</strong> (= Γ·dS²). Futures-ஐ மூடுகிறோம்.</li>
+<li>ஒரு நாள் theta செலவு 37 points. எனவே ஒரு நாளில் இதுபோன்ற 100-point சுற்று குறைந்தது 1.3 முறை நடந்தால்தான் break-even (செலவு, slippage சேர்க்காமல்).</li>
+</ol>
+<p><strong>நடைமுறைச் சிக்கல்:</strong> Nifty futures lot 65. 1 lot straddle-இன் delta மாற்றம் 0.28 × 65 ≈ 18 qty மட்டுமே; ஒரு futures lot-ஐ hedge செய்ய சுமார் 3–4 lot straddle தேவை. இது பெரிய மூலதனத் தேவையுள்ள உத்தி.</p>
+<h3>11.3 Option விற்பவர்: short gamma ஆபத்து</h3>
+<p>விற்பவர் தினமும் theta வருமானம் பெறுகிறார், ஆனால் அவரின் நஷ்டம் நகர்வின் வர்க்கத்தில் வளருகிறது. 1 lot (65 qty) ATM 3 நாள் call விற்றிருந்தால்:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Nifty நகர்வு (எதிராக)</th>
+<th>Gamma பகுதி மட்டும் (points)</th>
+<th>₹ (65 qty)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>7.1</td>
+<td>≈ ₹460</td>
+</tr>
+<tr>
+<td>200</td>
+<td>28.4</td>
+<td>≈ ₹1,850</td>
+</tr>
+<tr>
+<td>400</td>
+<td>113.6</td>
+<td>≈ ₹7,380</td>
+</tr>
+</tbody>
+</table></div>
+<p>(இது delta நஷ்டத்துடன் கூடுதலாக. நகர்வு இரட்டிப்பானால் Gamma நஷ்டம் நான்கு மடங்கு.) இதைக் கட்டுப்படுத்த வழிகள்:</p>
+<ul>
+<li>Naked selling-க்குப் பதிலாக spread (ஒரு OTM option-ஐ வாங்கி நஷ்டத்தை வரையறுக்குவது).</li>
+<li>Expiry நெருங்க lot எண்ணிக்கையைக் குறைப்பது (Gamma கூடுவதால்).</li>
+<li>முன்கூட்டியே வெளியேறும் அளவை (stop) தீர்மானிப்பது.</li>
+</ul>
+<h3>11.4 Position sizing</h3>
+<p>ஒரு position-இன் மொத்த Gamma ஆபத்தை இப்படிக் கணக்கிடலாம்: <strong>½ × Γ × qty × (எதிர்பார்க்கும் மோசமான நகர்வு)²</strong>. உதாரணமாக, ஒரு நாளின் 2-SD நகர்வு (≈ 330 points) நடந்தால் ஏற்படும் நஷ்டம் மொத்த மூலதனத்தின் ஒரு சிறிய பங்குக்குள் இருக்கும்படி lot எண்ணிக்கையை தீர்மானிக்கவும். Option வாங்குபவருக்கு அதிகபட்ச நஷ்டம் premium; அதனால் sizing premium மொத்தத்தை வைத்து.</p>
+<h2>12. பொதுவான தவறுகள், சுருக்கம், பயிற்சிக் கேள்விகள்</h2>
+<h3>12.1 பொதுவான தவறுகள்</h3>
+<ol>
+<li><strong>"Gamma அதிகம் = லாபம் அதிகம்" என்று நினைப்பது.</strong> Gamma அதிகமான இடத்தில் theta-வும் அதிகம். Break-even நகர்வு எங்கும் சுமார் ஒன்றுதான்.</li>
+<li><strong>ஆழமான OTM-இல் Gamma எதிர்பார்ப்பது.</strong> Expiry நெருங்க OTM Gamma குறைகிறது.</li>
+<li><strong>IV-ஐ மறந்துவிடுவது.</strong> நம் trend trade-களில் Gamma +588 வந்தாலும் IV மாற்றம் −566.</li>
+<li><strong>Expiry நாளில் short gamma-வைக் குறைத்து மதிப்பிடுவது.</strong> சிறிய நகர்வும் பெரிய நஷ்டமாகலாம்.</li>
+<li><strong>Nifty points-ஐ option points என்று எண்ணுவது.</strong> ATM option Nifty நகர்வின் சுமார் 0.5–0.55 மடங்கு மட்டுமே நகரும்.</li>
+<li><strong>Lot அளவை காரணமின்றி கூட்டுவது.</strong> Short gamma நஷ்டம் நகர்வின் வர்க்கத்தில் வளரும்.</li>
+</ol>
+<h3>12.2 சுருக்கம்</h3>
+<ul>
+<li>Gamma = Nifty 1 point-க்கு delta மாற்றம். சூத்திரம்: Γ = φ(d1) / (Sσ√T).</li>
+<li>ATM-இல் உச்சம்; expiry நெருங்க ATM Gamma கூடுகிறது, OTM Gamma குறைகிறது; IV கூடினால் ATM Gamma குறைகிறது.</li>
+<li>P&amp;L-இல் Gamma பகுதி ½·Γ·dS²: நகர்வு இரட்டிப்பானால் நான்கு மடங்கு.</li>
+<li>Gamma-வின் விலை theta. Break-even நகர்வு ≈ S·σ·√dt (Nifty 25,800, IV 12%: நாளுக்கு ≈ 162–171 points).</li>
+<li>Realized volatility &gt; Implied volatility என்றால் மட்டுமே option வாங்குபவருக்கு நீண்ட கால லாபம்.</li>
+<li>சந்தை அளவில் GEX நாள் வகையைப் பற்றிய ஒரு மதிப்பீடு மட்டுமே; தனி signal அல்ல.</li>
+</ul>
+<h3>12.3 பயிற்சிக் கேள்விகள்</h3>
+<ol>
+<li>ATM option-இன் Gamma 0.002, delta 0.50. Nifty 150 points ஏறினால் புதிய delta என்ன?</li>
+<li>அதே option-இல் 150 points ஏற்றத்தில் Gamma பகுதி மட்டும் எவ்வளவு points?</li>
+<li>ATM Gamma 0.0015, theta −24/நாள். ஒரு நாளின் break-even நகர்வு என்ன?</li>
+<li>Expiry-க்கு 4 நாள் உள்ள ATM option-இன் Gamma 0.0012. 1 நாள் மீதமிருக்கும்போது (IV, Nifty மாறாமல்) சுமார் எவ்வளவு?</li>
+<li>ஏன் expiry நாளில் 400 points OTM option-இன் Gamma குறைவு?</li>
+<li>IV 10%-இலிருந்து 15%-க்கு உயர்ந்தால் option வாங்குபவரின் break-even நகர்வு எந்தத் திசையில் மாறும்?</li>
+</ol>
+<h3>12.4 விடைகள்</h3>
+<ol>
+<li>0.50 + 0.002 × 150 = <strong>0.80</strong>.</li>
+<li>½ × 0.002 × 150² = <strong>22.5 points</strong>.</li>
+<li>√(2 × 24 ÷ 0.0015) = √32,000 ≈ <strong>179 points</strong>.</li>
+<li>Gamma ∝ 1/√T; T நான்கில் ஒன்றாக → Gamma இரண்டு மடங்கு ≈ <strong>0.0024</strong>.</li>
+<li>Delta ஏற்கனவே பூஜ்யத்தை நெருங்கியது; மீதமுள்ள சில மணி நேரத்தில் Nifty 400 points நகரும் வாய்ப்பு மிகக் குறைவு, எனவே φ(d1) மிகச் சிறியது.</li>
+<li><strong>கூடும்</strong> (அட்டவணை 5.4: 144 → 212 points).</li>
+</ol>
+<h3>12.5 அறிவிப்பு</h3>
+<p>இந்த ஆவணம் கல்வி நோக்கத்திற்காக மட்டுமே. இது முதலீட்டு அல்லது trading பரிந்துரை அல்ல. ஆசிரியர் SEBI-பதிவு பெற்ற ஆய்வாளர் அல்ல. எண் உதாரணங்கள் Black-Scholes மாதிரி கணக்குகள்; உண்மைச் சந்தை விலைகள் வேறுபடலாம். SEBI ஆய்வுகளின்படி F&amp;O trade செய்யும் தனிநபர்களில் பெரும்பாலோர் (FY26-இல் 87.7%) நஷ்டம் அடைந்துள்ளனர். உங்கள் மூலதனத்தையும் ஆபத்தையும் கருத்தில் கொண்டு முடிவெடுக்கவும்.</p>
+<p>தொடர்புடைய கட்டுரைகள்: <a href="theta-gamma.html">Theta-வா, Gamma-வா? 5 Fingers Trend நாட்களின் உண்மைக் கணக்கு</a> · <a href="realistic-returns.html">8 வாரத்தில் 172%. ஒரு வருடத்தில் என்ன எதிர்பார்க்கலாம்?</a></p>
+<p>Math by Thomas — Pure Facts — No Magic, Just Records.</p>
+
+</article>
+</main>
+<div class="wrap tvbf-wrap"><p class="bf bf-small"><a href="https://www.tradingview.com/cyber-monday/?aff_id=152629&amp;utm_source=creative&amp;utm_lang=EN" target="_blank" rel="sponsored noopener"><img src="tv-cm-300x250.jpg" srcset="tv-cm-300x250.jpg 1x, tv-cm-600x500.jpg 2x" width="300" height="250" alt="TradingView Cyber Monday - up to 80% off (affiliate link)" loading="lazy"></a><span class="bf-note">Affiliate link · TradingView pays Math by Thomas a commission; your price does not change.</span></p></div>
+<footer class="wrap">
+  <nav><a href="5-fingers.html">5 Fingers</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+  <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
+  Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
+  <p class="disc">© 2026 Math by Thomas · India</p>
+</footer>
+<button class="themebtn" id="themebtn" type="button"></button>
+<script>(function(){var h=document.documentElement,b=document.getElementById("themebtn");function s(){b.textContent=h.dataset.theme==="dark"?"☀ Light":"🌙 Dark"}b.onclick=function(){if(h.dataset.theme==="dark"){delete h.dataset.theme}else{h.dataset.theme="dark"}try{localStorage.setItem("mbt-theme",h.dataset.theme==="dark"?"dark":"light")}catch(e){}s()};s()})();</script>
+</body>
+</html>
