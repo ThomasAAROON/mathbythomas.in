@@ -14,6 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="read.css?v=2">
+<script>try{if(localStorage.getItem("mbt-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
 <body>
 <header class="wrap top">
@@ -35,5 +37,7 @@
   Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
   <p class="disc">© 2026 Math by Thomas · India</p>
 </footer>
+<button class="themebtn" id="themebtn" type="button"></button>
+<script>(function(){var h=document.documentElement,b=document.getElementById("themebtn");function s(){b.textContent=h.dataset.theme==="dark"?"☀ Light":"🌙 Dark"}b.onclick=function(){if(h.dataset.theme==="dark"){delete h.dataset.theme}else{h.dataset.theme="dark"}try{localStorage.setItem("mbt-theme",h.dataset.theme==="dark"?"dark":"light")}catch(e){}s()};s()})();</script>
 </body>
 </html>

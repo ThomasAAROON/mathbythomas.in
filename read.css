@@ -9,3 +9,10 @@ html:not([data-theme="dark"]) .neg{color:#b3261e!important}
 .themebtn{position:fixed;right:14px;bottom:14px;z-index:50;font:600 14px 'Noto Sans Tamil','Noto Sans',sans-serif;
   padding:9px 14px;border-radius:22px;border:1px solid var(--gold-d);background:var(--card);color:var(--cream);cursor:pointer;
   box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* index / scoreboard use their own variable names */
+html:not([data-theme="dark"]){--surface:#f1e8d8;--raise:#e9dcc6;--line:#dccbb0;--pos:#1f7a35;--neg:#b3261e;color-scheme:light}
+html:not([data-theme="dark"]) .big,html:not([data-theme="dark"]) .price{background:linear-gradient(160deg,#f3e9d6,#ece0c9)}
+html:not([data-theme="dark"]) .btn{color:#faf6ee}
+html:not([data-theme="dark"]) .btn.alt{color:var(--gold);background:transparent}
+html:not([data-theme="dark"]) .tiles div{background:#f6efe2}
+html:not([data-theme="dark"]) .ind p{color:#4a3a28}
