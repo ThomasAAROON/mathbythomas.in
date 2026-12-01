@@ -16,3 +16,4 @@ html:not([data-theme="dark"]) .btn{color:#faf6ee}
 html:not([data-theme="dark"]) .btn.alt{color:var(--gold);background:transparent}
 html:not([data-theme="dark"]) .tiles div{background:#f6efe2}
 html:not([data-theme="dark"]) .ind p{color:#4a3a28}
+html:not([data-theme="dark"]) .sub{color:#6b4e12}
