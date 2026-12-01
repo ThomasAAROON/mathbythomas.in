@@ -14,6 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
+<style>
+.covers{flex:0 0 200px;display:flex;flex-direction:column;gap:12px}
+.covers img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media (max-width:640px){.covers{flex:0 0 auto;flex-direction:row;justify-content:center;width:100%}.covers a{width:46%;max-width:180px}}
+</style>
 <link rel="stylesheet" href="read.css?v=3">
 <script>try{if(localStorage.getItem("mbt-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
 </head>
@@ -34,12 +39,10 @@
 
   <section>
     <div class="card book">
-      <a class="cover" href="https://amzn.in/d/03rjvg2b" target="_blank" rel="noopener" aria-label="Risk Management for Traders on Amazon">
-        <span class="c-top">MATH BY THOMAS · RISK MANAGEMENT</span>
-        <span class="c-title">Risk Management for Traders</span>
-        <span class="c-sub">Only Mathematics Protects Your Capital<br>Traders-க்கான Risk Management</span>
-        <span class="c-auth">THOMAS AAROON</span>
-      </a>
+      <div class="covers">
+        <a href="https://amzn.in/d/03rjvg2b" target="_blank" rel="noopener" aria-label="Risk Management for Traders (English) on Amazon"><img src="book-risk-en.jpg" alt="Risk Management for Traders — Only Mathematics Protects Your Capital — Thomas Aaroon (English edition cover)" width="600" height="929" loading="lazy"></a>
+        <a href="https://amzn.in/d/0fiegrbn" target="_blank" rel="noopener" aria-label="Traders-க்கான Risk Management (Tamil) on Amazon"><img src="book-risk-ta.jpg" alt="Traders-க்கான Risk Management — கணிதம் மட்டுமே உங்கள் capital-ஐ காக்கும் — Thomas Aaroon (தமிழ்ப் பதிப்பு அட்டை)" width="600" height="929" loading="lazy"></a>
+      </div>
       <div class="info">
         <p class="tag">New · December 2026 · Kindle eBook · English &amp; தமிழ்</p>
         <h2 style="margin:4px 0 6px">Risk Management for Traders</h2>
