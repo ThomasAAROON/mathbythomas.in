@@ -246,7 +246,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
       <thead><tr id="sb-dhead"><th>Date</th><th class="n">5 Fingers</th><th class="n">PDH / PDL</th><th class="n">ORB 30 🔬</th><th class="n">Day</th><th class="n">Running</th></tr></thead>
       <tbody id="sb-daily"></tbody>
     </table></div>
-    <p class="note ta">Signal இல்லாத நாட்கள் இந்த அட்டவணையில் இல்லை (கடைசி trading நாள் மட்டும் மேலே காட்டப்படும்). Points = Nifty points, brokerage / cost-க்கு முன். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. வார விவரம்: <a href="scorecards.html">Scorecards</a> · ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
+    <p class="note ta">Signal இல்லாத நாட்கள் இந்த அட்டவணையில் இல்லை. Points = Nifty points, brokerage / cost-க்கு முன். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. வார விவரம்: <a href="scorecards.html">Scorecards</a> · ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
   </section>
 </main>
 <div class="wrap tvbf-wrap"><p class="bf bf-small"><a href="https://www.tradingview.com/cyber-monday/?aff_id=152629&amp;utm_source=creative&amp;utm_lang=EN" target="_blank" rel="sponsored noopener"><img src="tv-cm-300x250.jpg" srcset="tv-cm-300x250.jpg 1x, tv-cm-600x500.jpg 2x" width="300" height="250" alt="TradingView Cyber Monday - up to 80% off (affiliate link)" loading="lazy"></a><span class="bf-note">Affiliate link · TradingView pays Math by Thomas a commission; your price does not change.</span></p></div>
@@ -347,12 +347,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
     }
     var dt = $("sb-daily");
     if (dt) {
-      var lastSig = sb.days.length ? sb.days[sb.days.length - 1].date : "";
-      var cumNow = sb.days.length ? sb.days[sb.days.length - 1].cum : 0;
-      var top = (sb.last_day && sb.last_day !== lastSig) ?
-        '<tr><td>' + fd(sb.last_day) + '</td><td colspan="' + sb.signals.length + '" style="opacity:.75">No signal today · இன்று signal இல்லை</td><th class="n">0</th><td class="n ' +
-        cls(cumNow) + '">' + fp(cumNow) + '</td></tr>' : "";
-      dt.innerHTML = top + sb.days.slice().reverse().map(function (d) {
+      dt.innerHTML = sb.days.slice().reverse().map(function (d) {
         var c = sb.signals.map(function (g) { var v = d.s[g.key]; return '<td class="n ' + cls(v) + '">' + (v === null ? "·" : fp(v)) + '</td>'; }).join("");
         return '<tr><td>' + fd(d.date) + (d.manual ? ' †' : '') + '</td>' + c + '<th class="n ' + cls(d.total) + '">' + fp(d.total) +
           '</th><td class="n ' + cls(d.cum) + '">' + fp(d.cum) + '</td></tr>';
