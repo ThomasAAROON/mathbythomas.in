@@ -88,10 +88,10 @@ footer{color:var(--mute);font-size:12px;text-align:center;margin:18px 0 8px;line
     <h1 data-t="endTitle"></h1>
     <div class="score" id="eScore"></div>
     <div class="res" id="eSum"></div>
+    <button class="btn green" id="bShare" data-t="ctaShare"></button>
     <p data-t="endNote"></p>
     <div class="links">
       <a class="btn gold" id="aOrb" target="_blank" rel="noopener" data-t="ctaOrb"></a>
-      <a class="btn green" id="aShare" target="_blank" rel="noopener" data-t="ctaShare"></a>
       <a class="btn ghost" id="aScore" target="_blank" rel="noopener" data-t="ctaScore"></a>
     </div>
     <button class="btn ghost" id="bAgain" data-t="again"></button>
@@ -131,7 +131,7 @@ const T = {
   endTitle:"உங்கள் முடிவு",
   sumYou:"உங்கள் எல்லை நின்றது", sumOrb:"ORB 70% zone நின்றது",
   endNote:"ORB indicator-இன் 70% zone, சோதனையில் (Jan-2025 – Dec-2026) 10 நாளில் சுமார் 7 நாள் — High, Low இரண்டும் ஒரே நாளில் — zone-க்குள் இருந்தது. ஒவ்வொரு நாளும் அல்ல; இது புள்ளியியல், உத்தரவாதம் அல்ல.",
-  ctaOrb:"ORB indicator பற்றி அறிய (WhatsApp)", ctaShare:"நண்பருக்கு score அனுப்பு (WhatsApp)",
+  ctaOrb:"ORB indicator பற்றி அறிய (WhatsApp)", ctaShare:"📤 என் score-ஐ நண்பர்களுக்கு share செய்",
   ctaWa:"WhatsApp-இல் தொடர்பு கொள்ள", ctaScore:"எங்கள் live முடிவுகள் (Scorecard)", again:"மீண்டும் விளையாடு ↻",
   share:"நான் Nifty Range சவாலில் {s}/500 எடுத்தேன்! நீங்கள் முயற்சி செய்யுங்கள்:",
   wa:"வணக்கம், Nifty Range சவால் விளையாடினேன். ORB indicator பற்றி அறிய வேண்டும்.",
@@ -158,7 +158,7 @@ const T = {
   endTitle:"Your result",
   sumYou:"Your zone held", sumOrb:"ORB 70% zone held",
   endNote:"In testing (Jan-2025 – Dec-2026) the ORB indicator's 70% zone held — High and Low on the same day — on about 7 days in 10. Not every day: it is statistics, not a guarantee.",
-  ctaOrb:"Ask about the ORB indicator (WhatsApp)", ctaShare:"Send your score to a friend (WhatsApp)",
+  ctaOrb:"Ask about the ORB indicator (WhatsApp)", ctaShare:"📤 Share my score with friends",
   ctaWa:"Contact us on WhatsApp", ctaScore:"Our live results (Scorecard)", again:"Play again ↻",
   share:"I scored {s}/500 in the Nifty Range Challenge! Try it:",
   wa:"Hello, I played the Nifty Range Challenge and would like to know about the ORB indicator.",
@@ -341,8 +341,12 @@ function showEnd(){
   document.getElementById("eSum").innerHTML = `${t("sumYou")}: <b>${G.youHeld} / ${ROUNDS}</b><br>${t("sumOrb")}: <b>${G.orbHeld} / ${ROUNDS}</b>`;
   document.getElementById("aOrb").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t("wa"));
   document.getElementById("aScore").href = LINK_SCORE;
-  document.getElementById("aShare").href = "https://wa.me/?text=" + encodeURIComponent(t("share").replace("{s}", G.total) + " " + location.href.split("#")[0]);
 }
+document.getElementById("bShare").onclick = async () => {
+  const url = location.href.split("#")[0], txt = t("share").replace("{s}", G.total);
+  if (navigator.share) { try { await navigator.share({ title: t("title"), text: txt, url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  window.open("https://wa.me/?text=" + encodeURIComponent(txt + " " + url), "_blank");
+};
 document.getElementById("bAgain").onclick = newGame;
 document.getElementById("bStart").onclick = newGame;
 
