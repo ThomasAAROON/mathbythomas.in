@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nifty Range Challenge · Math by Thomas</title>
+<link rel="manifest" href="range-game.webmanifest">
+<meta name="theme-color" content="#201710">
+<link rel="icon" href="range-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="range-apple-touch-icon.png">
 <meta name="description" content="A 2-minute Nifty game: guess today's range from the first 15 minutes, then see how the day really went. Real Nifty days, educational only.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -417,6 +421,7 @@ document.getElementById("bStart").onclick = newGame;
 function show(id){ ["sStart", "sRound", "sEnd"].forEach(s => document.getElementById(s).classList.toggle("hide", s !== id)); window.scrollTo(0, 0); if (id === "sRound") { fit(); } }
 window.addEventListener("resize", () => { if (G.day) { fit(); draw(); } });
 applyLang();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("range-game-sw.js", { scope: "/range-game" }).catch(() => {}); }); }
 </script>
 </body>
 </html>

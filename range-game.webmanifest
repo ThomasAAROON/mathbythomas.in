@@ -1,0 +1,19 @@
+{
+  "name": "Nifty Range Challenge - Math by Thomas",
+  "short_name": "Nifty Range",
+  "description": "A 2-minute Nifty game: guess the day's High / Low from the first 15 minutes, on real past Nifty days. Educational only.",
+  "id": "/range-game.html",
+  "start_url": "/range-game.html?source=app",
+  "scope": "/range-game",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#201710",
+  "theme_color": "#201710",
+  "lang": "ta",
+  "categories": ["education", "games", "finance"],
+  "icons": [
+    {"src": "range-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "range-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "range-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
