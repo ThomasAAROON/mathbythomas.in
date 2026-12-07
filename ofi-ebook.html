@@ -113,9 +113,13 @@ button{background:#ffd21f;color:#0d1420;border:none;font-weight:700}
 .small .flow{font-size:14px;line-height:1.5}
 .small .flow h2{font-size:18px}
 .small .flow h3{font-size:15.5px}
+#home{color:#ffd21f;font-weight:700;text-decoration:none;border:1px solid #ffd21f;border-radius:8px;padding:5px 10px;flex:none}
+#home:hover{background:#ffd21f;color:#0d1420}
+#top b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin:0 10px}
+@media (max-width:480px){#top b{display:none}}
 </style></head>
 <body><div id="shell">
-<div id="top"><b>OFI: Order Flow Imbalance</b><button id="tocbtn" type="button">பொருளடக்கம்</button></div>
+<div id="top"><a id="home" href="books.html">&larr; Website</a><b>OFI: Order Flow Imbalance</b><button id="tocbtn" type="button">பொருளடக்கம்</button></div>
 <div id="desk"><div id="stage">
 <div class="pg" id="pA"></div><div class="pg" id="pB"></div><div id="shade"></div>
 <div id="leaf"><div class="pg" id="pC"></div><div class="pg" id="pD"></div></div>
