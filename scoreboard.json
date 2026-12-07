@@ -1,18 +1,18 @@
 {
  "start": "2026-10-07",
- "last_day": "2026-12-04",
- "updated": "2026-12-04 16:05 IST",
+ "last_day": "2026-12-07",
+ "updated": "2026-12-07 16:05 IST",
  "summary": {
-  "trading_days": 40,
-  "signal_days": 29,
+  "trading_days": 41,
+  "signal_days": 30,
   "no_signal_days": 11,
   "profit_days": 15,
   "profit_pts": 3941.2,
-  "loss_days": 11,
-  "loss_pts": -951.4,
+  "loss_days": 12,
+  "loss_pts": -1035.8,
   "be_days": 3,
-  "total": 2989.8,
-  "trades": 41,
+  "total": 2905.4,
+  "trades": 43,
   "best_day": {
    "date": "2026-10-15",
    "pts": 646.8
@@ -22,21 +22,21 @@
    "pts": -145.4
   },
   "max_dd": -273.7,
-  "pf": 4.14,
-  "win_rate": 52
+  "pf": 3.8,
+  "win_rate": 50
  },
  "signals": [
   {
    "key": "5F",
    "name": "5 Fingers",
    "experimental": false,
-   "trades": 13,
-   "win": 5,
+   "trades": 14,
+   "win": 6,
    "be": 8,
    "loss": 0,
-   "pts": 1326.0,
+   "pts": 1334.7,
    "pf": null,
-   "win_rate": 38,
+   "win_rate": 43,
    "best": 315.7,
    "worst": 0.0
   },
@@ -72,15 +72,15 @@
    "key": "ORB35",
    "name": "ORB 35",
    "experimental": false,
-   "trades": 1,
+   "trades": 2,
    "win": 1,
    "be": 0,
-   "loss": 0,
-   "pts": 175.0,
-   "pf": null,
-   "win_rate": 100,
+   "loss": 1,
+   "pts": 81.9,
+   "pf": 1.88,
+   "win_rate": 50,
    "best": 175.0,
-   "worst": 175.0
+   "worst": -93.1
   }
  ],
  "days": [
@@ -430,6 +430,18 @@
    },
    "total": 0.0,
    "cum": 2989.8,
+   "manual": false
+  },
+  {
+   "date": "2026-12-07",
+   "s": {
+    "5F": 8.7,
+    "PDHL": null,
+    "ORB30": null,
+    "ORB35": -93.1
+   },
+   "total": -84.4,
+   "cum": 2905.3,
    "manual": false
   }
  ],
@@ -800,6 +812,24 @@
    "side": "LONG",
    "status": "BE",
    "pts": 0.0,
+   "manual": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "tool": "5F",
+   "side": "LONG",
+   "status": "EXIT_1450",
+   "pts": 8.7,
+   "manual": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-07",
+   "tool": "ORB35",
+   "side": "SHORT",
+   "status": "EXIT_1450",
+   "pts": -93.1,
    "manual": false,
    "note": ""
   }
