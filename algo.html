@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Personal Algo — Math by Thomas</title>
+<meta name="description" content="Thomas's personal algo on Nifty options — every trade and the daily P&amp;L, losses included. A personal record for education, not advice and not a service.">
+<meta property="og:title" content="Personal Algo — Math by Thomas">
+<meta property="og:description" content="Every trade and the daily P&amp;L of Thomas's personal algo, losses included. Not advice, not a service.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathbythomas.in/algo.html">
+<meta property="og:image" content="https://mathbythomas.in/5fingers-1month.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="read.css?v=3">
+<script>try{if(localStorage.getItem("mbt-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+</head>
+<body>
+<style>
+.bf-promo{margin:12px 0 0}
+.bf-promo a{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,#1b1f2e,#2a1d10);border:2px solid #f5a623;color:#fff;text-decoration:none;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.bf-promo .bf-p1{font-weight:700;color:#f5a623;font-size:17px}
+.bf-promo .bf-p2{font-size:15px}
+.bf-promo .bf-p2 b{color:#ffd166}
+.bf-promo .bf-p3{flex-basis:100%;font-size:13px;opacity:.9}
+.bf-promo .bf-btn{background:#f5a623;color:#1b1f2e;font-weight:700;padding:6px 14px;border-radius:20px;font-size:14px}
+.bf-promo a:hover .bf-btn{background:#ffd166}
+@media (max-width:600px){.bf-promo .bf-p1{font-size:15px}.bf-promo .bf-p2{font-size:13px}}
+
+/* Layout: sticky slim header · two-column hero (thesis left, live Market Profile right) · "now" rail · record ledger · product + bundle · contact */
+:root{
+  --bg:#1a120b; --surface:#251a11; --raise:#302217; --line:#46331f;
+  --gold:#e8c880; --gold-d:#c9a24e; --cream:#f7efe0; --muted:#b8a68c;
+  --pos:#7fd89a; --neg:#ef7b6e;
+  --f-display:'Anek Tamil','Noto Sans Tamil','Noto Sans',system-ui,sans-serif;
+  --f-body:'Noto Sans','Noto Sans Tamil',system-ui,sans-serif;
+  --f-num:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font-family:var(--f-body);font-size:17px;line-height:1.65;margin:0}
+a{color:var(--gold)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ta{font-family:'Noto Sans Tamil',var(--f-body);color:var(--muted);font-size:15.5px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.pos{color:var(--pos)!important}.neg{color:var(--neg)!important}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);flex:none}
+.brand img{width:38px;height:38px}
+.brand b{font-family:var(--f-display);font-size:19px;letter-spacing:.2px}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto;min-width:0}
+nav.main::-webkit-scrollbar{display:none}
+nav.main a{flex:none;text-decoration:none;color:var(--muted);font-size:14.5px;padding:6px 10px;border-radius:8px}
+nav.main a:hover{color:var(--cream);background:var(--surface)}
+nav.main a.on{color:var(--bg);background:var(--gold);font-weight:600}
+@media (max-width:760px){header.top .wrap{flex-wrap:wrap;gap:6px}nav.main{margin-left:0;width:100%}}
+
+/* buttons */
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1a120b;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px;font-size:16px;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:#f2d79a;transform:translateY(-1px)}
+.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold-d)}
+.btn.alt:hover{background:var(--surface)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:56px 40px}
+.eyebrow{font-family:var(--f-num);font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold-d)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);font-weight:800;margin-top:14px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:clamp(18px,1.9vw,21px);margin-top:18px;max-width:34em}
+.hero .ta{margin-top:8px;max-width:38em}
+.hero .cta{margin-top:26px}
+.profile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 12px}
+.profile svg{width:100%;height:auto;display:block}
+.profile .px{font-family:var(--f-num);font-size:10px;fill:var(--muted)}
+.profile .t{font-family:var(--f-num);font-size:13px;font-weight:600}
+.profile .out{fill:#6e5a43}.profile .va{fill:var(--cream)}.profile .poc{fill:var(--bg)}
+.profile .pocband{fill:var(--gold)}
+.profile .varail{fill:var(--gold-d)}
+.profile .lbl{font-family:var(--f-num);font-size:9.5px;letter-spacing:1px;fill:var(--gold)}
+.profile figcaption{font-size:13px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:30px;padding-block:36px 28px}}
+
+/* now rail */
+.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.now a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;text-decoration:none;color:var(--cream);background:var(--surface);border-right:1px solid var(--line);min-width:0}
+.now a:last-child{border-right:0}
+.now a:hover{background:var(--raise)}
+.chip{align-self:flex-start;font-family:var(--f-num);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--gold-d);color:var(--gold)}
+.chip.live{border-color:var(--pos);color:var(--pos)}
+.now b{font-family:var(--f-display);font-size:17px;line-height:1.3}
+.now span{font-size:13.5px;color:var(--muted)}
+@media (max-width:860px){.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.now a:nth-child(2n){border-right:0}.now a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:480px){.now{grid-template-columns:minmax(0,1fr)}.now a{border-right:0;border-bottom:1px solid var(--line)}.now a:last-child{border-bottom:0}}
+.bf{margin-top:14px}
+.bf img{display:block;width:100%;max-width:728px;height:auto;border-radius:8px}
+@media (max-width:600px){.bf img{max-width:300px}}
+.bf.bf-small img{max-width:300px;margin:0 auto}
+.bf-note{display:block;text-align:center;font-size:12px;opacity:.7;margin-top:6px}
+
+/* sections */
+section{padding-block:56px 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head .ta{margin-top:6px}
+
+/* record */
+.record{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.big{background:linear-gradient(160deg,#3a2817,#241910);border:1px solid var(--gold-d);border-radius:18px;padding:26px}
+.big .k{font-size:14px;color:var(--muted)}
+.big .v{font-family:var(--f-num);font-size:clamp(44px,6vw,64px);font-weight:600;color:var(--pos);line-height:1.1;margin-top:6px;letter-spacing:-1px}
+.big .v small{font-size:18px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.tiles div{background:#2a1d12;padding:14px}
+.tiles b{display:block;font-family:var(--f-num);font-size:22px;font-weight:600}
+.tiles span{font-size:13px;color:var(--muted)}
+.big img{width:100%;border-radius:12px;margin-top:20px;display:block}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.kv th{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+table.kv tr.total td,table.kv tr.total th{border-top:2px solid var(--gold-d);font-weight:700;color:var(--cream)}
+table.grid thead th{color:var(--gold);font-weight:600;background:var(--surface);font-size:14px}
+table.grid td.n,table.grid th.n{font-family:var(--f-num);font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:14px;color:var(--muted);margin-top:12px;max-width:62em}
+@media (max-width:860px){.record{grid-template-columns:minmax(0,1fr)}}
+
+/* what we do */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three div{border-top:2px solid var(--gold-d);padding-top:16px;min-width:0}
+.three p{margin-top:8px}
+.three .ta{margin-top:6px}
+@media (max-width:760px){.three{grid-template-columns:minmax(0,1fr);gap:22px}}
+
+/* product */
+.product{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.product ul,.price ul{margin:14px 0 0;padding-left:20px}
+.product li,.price li{margin-top:6px}
+.product .cta{margin-top:20px}
+.facts{display:grid;gap:10px;align-content:start}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px;font-size:15px}
+.facts span{color:var(--muted)}
+@media (max-width:760px){.product{grid-template-columns:minmax(0,1fr);padding:22px}}
+
+/* bundle */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ind{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.ind .tag{font-family:var(--f-num);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--gold-d)}
+.ind h3{margin-top:6px}
+.ind p{font-size:15px;margin-top:8px;color:#e6dccb}
+@media (max-width:960px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.four{grid-template-columns:minmax(0,1fr)}}
+.price{margin-top:18px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;background:linear-gradient(160deg,#3a2817,#241910);border:1px solid var(--gold-d);border-radius:18px;padding:28px}
+.amt{font-family:var(--f-num);font-size:clamp(40px,5vw,54px);font-weight:600;color:var(--gold);line-height:1.1}
+.amt small{display:block;font-family:var(--f-body);font-size:15px;color:var(--muted);font-weight:400;margin-top:6px}
+.price .cta{margin-top:18px}
+@media (max-width:760px){.price{grid-template-columns:minmax(0,1fr);padding:22px}}
+
+/* contact */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--surface)}
+.contact .cta{margin-top:0}
+
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:28px 44px;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer nav a{color:var(--cream);text-decoration:none}
+footer nav a:hover{color:var(--gold)}
+footer .disc{margin-top:14px;max-width:70em}
+
+
+/* scoreboard */
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 12px 8px}
+.chartbox svg{width:100%;height:auto;display:block}
+.chartbox .grid{stroke:var(--line);stroke-width:1}
+.chartbox .zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4}
+.chartbox .ax{font-family:var(--f-num);font-size:11px;fill:var(--muted)}
+.chartbox .line{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}
+.chartbox .area{fill:var(--gold);opacity:.12}
+.chartbox .dot{fill:var(--gold);stroke:var(--bg);stroke-width:2}
+.ind .pts{font-family:var(--f-num);font-size:30px;font-weight:600;margin-top:10px;color:var(--cream)}
+.ind .pts small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:400}
+.ind dl{margin:12px 0 0;display:grid;gap:6px}
+.ind dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px;font-size:14px}
+.ind dt{color:var(--muted)}.ind dd{margin:0;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+table.daily td,table.daily th{white-space:nowrap}
+table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:tabular-nums;text-align:right}
+.tiles.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.tiles.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){
+  .profile .va,.profile .poc{animation:rise .7s ease both}
+}
+@keyframes rise{from{opacity:.35}to{opacity:1}}
+
+/* algo page */
+.notice{border:1px solid var(--gold-d);border-left:5px solid var(--gold);border-radius:12px;background:var(--surface);padding:16px 18px;margin-top:22px;max-width:62em}
+.notice b{color:var(--gold)}
+.notice ul{margin:8px 0 0;padding-left:20px}
+.notice li{margin-top:4px;font-size:15px}
+.big .v2{font-family:var(--f-num);font-size:clamp(20px,2.6vw,26px);font-weight:600;margin-top:4px}
+.big .v2 small{font-size:14px;color:var(--muted);font-weight:400}
+.mode{display:inline-block;font-family:var(--f-num);font-size:11px;letter-spacing:1px;padding:2px 7px;border-radius:999px;border:1px solid var(--gold-d);color:var(--gold)}
+.mode.live{border-color:var(--pos);color:var(--pos)}
+table.alltr th,table.alltr td{padding:10px 8px}
+table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.svg" width="38" height="38" alt=""><b>Math by Thomas</b></a>
+    <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="algo.html" class="on">Algo</a><a href="range-game.html">Range Game</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap" style="padding-block:44px 8px">
+    <p class="eyebrow">Personal record · updated every trading day</p>
+    <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;margin-top:12px">Personal Algo — Daily P&amp;L</h1>
+    <p class="lead" style="margin-top:14px;max-width:40em">Thomas's own algo on Nifty options: every trade, every day, losses included.</p>
+    <p class="ta" style="margin-top:6px">Thomas-ன் சொந்த algo-வின் பதிவு — ஒவ்வொரு trade-உம், நஷ்டம் உட்பட. <span id="al-period"></span> · <span id="al-updated"></span></p>
+    <div class="notice">
+      <p><b>படிக்கும் முன் · Read first</b></p>
+      <ul>
+        <li>இது Thomas-ன் <b>சொந்த (personal) algo</b>-வின் பதிவு. இது ஆலோசனை அல்ல, சேவை அல்ல, யாருக்கும் விற்கப்படுவதில்லை. <span class="ta">A personal record — not advice, not a service, not for sale.</span></li>
+        <li id="al-modeline"><b>PAPER</b> = உண்மையான order இல்லை; signal வந்த நேரத்து option விலை (LTP) பதிவு செய்யப்படுகிறது. <b>LIVE</b> = உண்மையான order. ஒவ்வொரு trade-இலும் எது என்று குறிக்கப்பட்டுள்ளது.</li>
+        <li>எல்லா எண்களும் <b>brokerage / charges-க்கு முன்</b>. உண்மையான trade-இல் charges மற்றும் slippage இருக்கும்.</li>
+        <li>Signal வந்ததும் algo, ATM Nifty option-ஐ வாங்குகிறது (CE அல்லது PE); signal-இன் exit வந்ததும் விற்கிறது. Points = option premium points.</li>
+      </ul>
+    </div>
+    <div class="big" style="margin-top:24px">
+      <p class="k">ஒட்டுமொத்த முடிவு · Overall result (before charges)</p>
+      <p class="v" id="al-rs" data-base="v">—</p>
+      <p class="v2" id="al-pts" data-base="v2">—</p>
+      <div class="tiles wide">
+        <div><b id="al-trades">—</b><span>Trades (முடிந்தவை)</span></div>
+        <div><b id="al-days">—</b><span>Trade நடந்த நாட்கள்</span></div>
+        <div><b id="al-pd" class="pos">—</b><span>லாப நாட்கள்</span></div>
+        <div><b id="al-ld" class="neg">—</b><span>நஷ்ட நாட்கள்</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2>Summary</h2></div></div>
+    <div class="tablewrap" style="max-width:760px"><table class="kv" id="al-kv"></table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2>Day by day</h2><p class="ta">புதிய நாள் மேலே · trade நடக்காத நாட்கள் இந்த அட்டவணையில் இல்லை</p></div></div>
+    <div class="tablewrap"><table class="grid daily">
+      <thead><tr><th>Date</th><th class="n">Trades</th><th class="n">Points</th><th class="n">₹ P&amp;L</th><th class="n">Running ₹</th></tr></thead>
+      <tbody id="al-daily"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2>All trades</h2><p class="ta">ஒவ்வொரு trade-இன் முழு விவரம் · புதியது மேலே</p></div></div>
+    <div class="tablewrap"><table class="grid daily alltr">
+      <thead><tr><th>Date</th><th>Signal</th><th>Mode</th><th>Option</th><th class="n">Qty</th><th class="n">Buy</th><th class="n">Sell</th><th>Exit</th><th class="n">Points</th><th class="n">₹ P&amp;L</th></tr></thead>
+      <tbody id="al-trlist"></tbody>
+    </table></div>
+    <p class="note ta">Points = விற்ற விலை − வாங்கிய விலை (option premium). ₹ = points × quantity. Charges-க்கு முன். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. Signals-இன் Nifty points முடிவு: <a href="scoreboard.html">Daily Scoreboard</a> · ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="algo.html">Algo</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+    <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
+    Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
+    <p class="disc">© 2026 Math by Thomas · India</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var EXIT = { SL: "Stop loss", BE: "Breakeven stop", EXIT_1450: "14:50 exit", EXIT_1514: "15:14 exit" };
+  function fd(s) { if (!s) return "—"; var p = s.split("-"); return (+p[2]) + " " + MON[+p[1] - 1] + " " + p[0]; }
+  function fs(s) { if (!s) return "—"; var p = s.split("-"); return (+p[2]) + " " + MON[+p[1] - 1]; }
+  function sg(x) { return x > 0 ? "+" : x < 0 ? "−" : ""; }
+  function rs(x) { if (x === null || x === undefined) return "—"; return sg(x) + "₹" + Math.abs(Math.round(x)).toLocaleString("en-IN"); }
+  function pt(x) { if (x === null || x === undefined) return "—"; return sg(x) + Math.abs(x).toFixed(2); }
+  function px(x) { return x === null || x === undefined ? "—" : x.toFixed(2); }
+  function hm(s) { return s ? String(s).slice(0, 5) : ""; }
+  function cls(x) { return x > 0 ? "pos" : x < 0 ? "neg" : ""; }
+  function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function set(id, html, c) { var e = $(id); if (e) { e.innerHTML = html; if (c !== undefined) e.className = (e.dataset.base || "") + " " + c; } }
+  function mode(m) { return '<span class="mode' + (m === "LIVE" ? " live" : "") + '">' + esc(m) + '</span>'; }
+
+  function render(a) {
+    var s = a.summary, days = a.days.filter(function (d) { return d.n > 0 || d.open > 0; });
+    set("al-period", fd(a.start) + " – " + fd(a.last_day));
+    set("al-updated", "Updated " + esc(a.updated));
+    set("al-rs", rs(s.rs), cls(s.rs));
+    set("al-pts", pt(s.pts) + " <small>option points</small>", cls(s.pts));
+    set("al-trades", s.trades);
+    set("al-days", s.days);
+    set("al-pd", s.profit_days);
+    set("al-ld", s.loss_days);
+    var P = a.modes.PAPER, L = a.modes.LIVE;
+    var byDate = {}; a.days.forEach(function (d) { byDate[d.date] = d; });
+    var best = byDate[s.best_day], worst = byDate[s.worst_day];
+    var kv = $("al-kv");
+    if (kv) kv.innerHTML =
+      '<tr><td>Trade நடந்த நாட்கள்</td><th>' + s.days + '</th></tr>' +
+      '<tr><td>லாபத்தில் முடிந்த நாட்கள்</td><th class="pos">' + s.profit_days + '</th></tr>' +
+      '<tr><td>நஷ்டத்தில் முடிந்த நாட்கள்</td><th class="neg">' + s.loss_days + '</th></tr>' +
+      '<tr><td>லாபமும் நஷ்டமும் இல்லாத நாட்கள்</td><th>' + s.flat_days + '</th></tr>' +
+      '<tr><td>Trades: லாபம் · நஷ்டம் · 0</td><th>' + s.win + ' · ' + s.loss + ' · ' + s.flat + '</th></tr>' +
+      (best ? '<tr><td>Best day</td><th class="' + cls(best.rs) + '">' + rs(best.rs) + ' (' + fd(best.date) + ')</th></tr>' : '') +
+      (worst ? '<tr><td>Worst day</td><th class="' + cls(worst.rs) + '">' + rs(worst.rs) + ' (' + fd(worst.date) + ')</th></tr>' : '') +
+      '<tr><td>PAPER trades (உண்மையான order இல்லை)</td><th class="' + cls(P.rs) + '">' + P.trades + ' · ' + rs(P.rs) + '</th></tr>' +
+      '<tr><td>LIVE trades (உண்மையான order)</td><th class="' + cls(L.rs) + '">' + L.trades + (L.trades ? ' · ' + rs(L.rs) : '') + '</th></tr>' +
+      (s.open ? '<tr><td>இன்னும் முடியாத trade (எந்த மொத்தத்திலும் சேர்க்கப்படவில்லை)</td><th>' + s.open + '</th></tr>' : '') +
+      '<tr><td>ஒட்டுமொத்த points (option premium)</td><th class="' + cls(s.pts) + '">' + pt(s.pts) + '</th></tr>' +
+      '<tr class="total"><td>ஒட்டுமொத்த ₹ P&amp;L (charges-க்கு முன்)</td><th class="' + cls(s.rs) + '">' + rs(s.rs) + '</th></tr>';
+    var dt = $("al-daily");
+    if (dt) dt.innerHTML = days.slice().reverse().map(function (d) {
+      return '<tr><td>' + fd(d.date) + '</td><td class="n">' + d.n + (d.open ? ' <small>+' + d.open + ' open</small>' : '') + '</td><td class="n ' + cls(d.pts) + '">' + pt(d.pts) +
+        '</td><th class="n ' + cls(d.rs) + '">' + rs(d.rs) + '</th><td class="n ' + cls(d.cum_rs) + '">' + rs(d.cum_rs) + '</td></tr>';
+    }).join("") || '<tr><td colspan="5">இன்னும் trade இல்லை</td></tr>';
+    var tl = $("al-trlist");
+    if (tl) {
+      var h = "";
+      days.slice().reverse().forEach(function (d) {
+        d.trades.forEach(function (t) {
+          var open = t.status !== "CLOSED";
+          h += '<tr><td>' + fs(t.date) + '</td><td><b>' + esc(t.name) + '</b> <small>' + esc(t.side) + '</small></td><td>' + mode(t.mode) + '</td>' +
+            '<td>' + (t.strike === null ? esc(t.symbol) : Math.round(t.strike) + ' ' + esc(t.typ)) + ' <small>exp ' + fs(t.expiry) + '</small></td>' +
+            '<td class="n">' + t.qty + '</td>' +
+            '<td class="n">' + px(t.buy) + ' <small>' + hm(t.buy_t) + '</small></td>' +
+            '<td class="n">' + (open ? 'open' : px(t.sell) + ' <small>' + hm(t.sell_t) + '</small>') + '</td>' +
+            '<td>' + (open ? '—' : esc(EXIT[t.reason] || t.reason)) + '</td>' +
+            '<td class="n ' + cls(t.pts) + '">' + pt(t.pts) + '</td><th class="n ' + cls(t.rs) + '">' + rs(t.rs) + '</th></tr>';
+        });
+      });
+      tl.innerHTML = h || '<tr><td colspan="10">இன்னும் trade இல்லை</td></tr>';
+    }
+  }
+
+  try {
+    fetch("algo.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(render)
+      .catch(function () { set("al-updated", "data இன்னும் வரவில்லை"); });
+  } catch (e) {}
+})();
+</script>
+<button class="themebtn" id="themebtn" type="button"></button>
+<script>(function(){var h=document.documentElement,b=document.getElementById("themebtn");function s(){b.textContent=h.dataset.theme==="dark"?"☀ Light":"🌙 Dark"}b.onclick=function(){if(h.dataset.theme==="dark"){delete h.dataset.theme}else{h.dataset.theme="dark"}try{localStorage.setItem("mbt-theme",h.dataset.theme==="dark"?"dark":"light")}catch(e){}s()};s()})();</script>
+<script data-goatcounter="https://mathbythomas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
