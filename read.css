@@ -1,19 +1,64 @@
-/* read.css - light "reading mode" for article pages (default). Dark mode = data-theme="dark" on <html>. */
-html:not([data-theme="dark"]){--bg:#faf6ee;--card:#f1e8d8;--gold:#8a6408;--gold-d:#b88810;--cream:#2b1d12;--muted:#6b5a44;--green:#1f7a35}
-html:not([data-theme="dark"]) body{background:#faf6ee}
-html:not([data-theme="dark"]) th,html:not([data-theme="dark"]) td{border-bottom-color:#e2d5bf}
-html:not([data-theme="dark"]) footer{border-top-color:#e2d5bf}
-html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) details,html:not([data-theme="dark"]) .stat{border-color:#e2d5bf}
-html:not([data-theme="dark"]) .note{background:#f1e8d8}
-html:not([data-theme="dark"]) .neg{color:#b3261e!important}
-.themebtn{position:fixed;right:14px;bottom:14px;z-index:50;font:600 14px 'Noto Sans Tamil','Noto Sans',sans-serif;
-  padding:9px 14px;border-radius:22px;border:1px solid var(--gold-d);background:var(--card);color:var(--cream);cursor:pointer;
-  box-shadow:0 2px 8px rgba(0,0,0,.25)}
-/* index / scoreboard use their own variable names */
-html:not([data-theme="dark"]){--surface:#f1e8d8;--raise:#e9dcc6;--line:#dccbb0;--pos:#1f7a35;--neg:#b3261e;color-scheme:light}
-html:not([data-theme="dark"]) .big,html:not([data-theme="dark"]) .price{background:linear-gradient(160deg,#f3e9d6,#ece0c9)}
-html:not([data-theme="dark"]) .btn{color:#faf6ee}
-html:not([data-theme="dark"]) .btn.alt{color:var(--gold);background:transparent}
-html:not([data-theme="dark"]) .tiles div{background:#f6efe2}
-html:not([data-theme="dark"]) .ind p{color:#4a3a28}
-html:not([data-theme="dark"]) .sub{color:#6b4e12}
+/* read.css - site theme (Navy and gold). Light is the default; dark = data-theme="dark" on <html>. */
+@import url('https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap');
+html:not([data-theme="dark"]){--bg:#f5f7fa;--surface:#ffffff;--card:#ffffff;--raise:#eaeff6;--line:#d5dde9;--cream:#101b2d;--muted:#55627a;--gold:#17376b;--gold-d:#b8860b;--on-accent:#ffffff;--accent-h:#0f2850;--pos:#12713c;--green:#12713c;--neg:#b3261e;color-scheme:light}
+html[data-theme="dark"]{--bg:#0c1422;--surface:#131e30;--card:#131e30;--raise:#1a2840;--line:#2b3b57;--cream:#e8eef7;--muted:#94a2b9;--gold:#e6c56e;--gold-d:#b8923a;--on-accent:#0c1422;--accent-h:#f2d892;--pos:#5fd39a;--green:#5fd39a;--neg:#ff7d73;color-scheme:dark}
+
+html:root{--f-display:'Anek Tamil','Noto Sans Tamil','Noto Sans',system-ui,sans-serif;--f-body:'Noto Sans','Noto Sans Tamil',system-ui,sans-serif;
+  --f-num:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+
+/* text: one body face for Tamil and English, one heading face, a fixed size scale */
+html body{background:var(--bg);color:var(--cream);font-family:var(--f-body);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html h1,html h2,html h3{font-family:var(--f-display);line-height:1.2;letter-spacing:0;text-wrap:balance}
+html h2{font-size:clamp(24px,3.2vw,32px);font-weight:700;color:var(--gold)}
+html h3{font-size:20px;font-weight:600;color:var(--cream)}
+html .hero h1{font-size:clamp(30px,5.4vw,46px);font-weight:800;color:var(--gold)}
+html .ta{font-family:var(--f-body);color:var(--muted);font-size:16px}
+html .lead,html .hero p{font-size:19.5px;line-height:1.6}
+html .card p,html .card li,html details p{font-size:16.5px}
+html table{font-size:15.5px}
+html a{color:var(--gold)}
+html a:focus-visible,html .btn:focus-visible,html .themebtn:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px;border-radius:6px}
+
+/* surfaces and lines follow the theme in both modes */
+html .card,html details,html .stat{background:var(--surface);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+html .week img,html th,html td,html .steps li{border-color:var(--line)}
+html footer{border-top-color:var(--line)}
+html th{background:var(--raise);color:var(--cream);font-weight:600}
+html .note{background:var(--raise);border-left:4px solid var(--gold-d);padding:14px 16px;border-radius:6px;color:var(--muted);font-size:15.5px}
+html .big,html .price{background:var(--raise);border-color:var(--line)}
+html .tiles div{background:var(--surface)}
+html .ind p{color:var(--cream)}
+html .sub,html .book .sub{color:var(--muted)}
+html .profile .out{fill:var(--muted)}
+html nav.main a{font-size:15.5px}
+html header{border-top-color:var(--gold-d)}
+
+/* buttons */
+html .btn{background:var(--gold);color:var(--on-accent);font-weight:600;border-radius:8px}
+html .btn:hover{background:var(--accent-h)}
+html .btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+html .btn.alt:hover{background:var(--raise)}
+html .steps li::before{color:var(--on-accent)}
+html .steps li b{color:var(--gold)}
+html .pos{color:var(--pos)!important}html .neg{color:var(--neg)!important}
+
+/* small labels: readable size, no wide letter spacing */
+html .eyebrow,html .chip,html .ind .tag{font-family:var(--f-body);font-size:13.5px;letter-spacing:.2px;font-weight:600}
+html .tiles span,html .stat span,html .now span,html footer{font-size:14.5px}
+html footer .disc{font-size:13.5px}
+
+/* light / dark button */
+.themebtn{position:fixed;right:14px;bottom:14px;z-index:50;font:600 14.5px var(--f-body);padding:9px 14px;border-radius:22px;
+  border:1px solid var(--line);background:var(--surface);color:var(--cream);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+@media (max-width:600px){html body{font-size:17px}}
+
+/* follow links (YouTube / TradingView / Telegram) */
+.follow-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+a.follow-card{display:flex;flex-direction:column;gap:4px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--cream);text-decoration:none}
+a.follow-card:hover{border-color:var(--gold)}
+a.follow-card b{font-family:var(--f-display);font-size:22px;color:var(--gold)}
+a.follow-card span{font-size:15.5px}
+a.follow-card i{font-style:normal;font-weight:600;color:var(--gold);margin-top:8px;font-size:15px}
+html footer p.follow-line{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
+footer p.follow-line a{margin-left:14px;font-weight:600;text-decoration:none}
+footer p.follow-line a:hover{text-decoration:underline}
