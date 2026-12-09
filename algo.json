@@ -1,17 +1,17 @@
 {
- "updated": "08 Dec 2026 19:49 IST",
+ "updated": "09 Dec 2026 16:15 IST",
  "start": "2026-12-07",
- "last_day": "2026-12-08",
+ "last_day": "2026-12-09",
  "summary": {
-  "trades": 3,
+  "trades": 4,
   "win": 2,
-  "loss": 1,
+  "loss": 2,
   "flat": 0,
-  "pts": -19.6,
-  "rs": -1274.0,
-  "days": 2,
+  "pts": -58.65,
+  "rs": -3812.25,
+  "days": 3,
   "profit_days": 1,
-  "loss_days": 1,
+  "loss_days": 2,
   "flat_days": 0,
   "open": 0,
   "best_day": "2026-12-08",
@@ -19,12 +19,12 @@
  },
  "modes": {
   "PAPER": {
-   "trades": 3,
+   "trades": 4,
    "win": 2,
-   "loss": 1,
+   "loss": 2,
    "flat": 0,
-   "pts": -19.6,
-   "rs": -1274.0
+   "pts": -58.65,
+   "rs": -3812.25
   },
   "LIVE": {
    "trades": 0,
@@ -118,6 +118,38 @@
      "status": "CLOSED",
      "pts": 29.35,
      "rs": 1907.75
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "n": 1,
+   "open": 0,
+   "pts": -39.05,
+   "rs": -2538.25,
+   "cum_pts": -58.65,
+   "cum_rs": -3812.25,
+   "trades": [
+    {
+     "date": "2026-12-09",
+     "tool": "PDHL",
+     "name": "PDH / PDL",
+     "side": "SHORT",
+     "mode": "PAPER",
+     "symbol": "NIFTY15DEC2625850PE",
+     "strike": 25850.0,
+     "typ": "PE",
+     "expiry": "2026-12-15",
+     "qty": 65,
+     "nifty": 25873.95,
+     "buy": 150.5,
+     "buy_t": "13:30:04",
+     "sell": 111.45,
+     "sell_t": "14:50:05",
+     "reason": "EXIT_1450",
+     "status": "CLOSED",
+     "pts": -39.05,
+     "rs": -2538.25
     }
    ]
   }
