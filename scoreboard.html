@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Daily Scoreboard — Math by Thomas</title>
-<meta name="description" content="Math by Thomas live scoreboard — every signal on Nifty 50, every trading day, losses included. Updated daily after market close.">
-<meta property="og:title" content="Daily Scoreboard — Math by Thomas">
+<title>Results — Math by Thomas</title>
+<meta name="description" content="Math by Thomas results — every signal on Nifty 50 since 07 Oct 2026, losses included. Monthly, weekly and daily reports on one page, updated every trading day.">
+<meta property="og:title" content="Results — Math by Thomas">
 <meta property="og:description" content="Every signal on Nifty 50, every trading day, losses included. Updated daily.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathbythomas.in/scoreboard.html">
@@ -193,6 +193,12 @@ table.daily td,table.daily th{white-space:nowrap}
 table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:tabular-nums;text-align:right}
 .tiles.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:760px){.tiles.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{display:inline-block;padding:9px 16px;border-radius:999px;border:1px solid var(--gold-d);color:var(--gold);font-weight:600;text-decoration:none;background:var(--surface)}
+.jump a:hover{background:var(--gold);color:var(--bg)}
+table.daily tr.cur td:first-child::after{content:" · so far";color:var(--muted);font-size:12px}
+table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
+.rep-h{scroll-margin-top:90px}
 @media (prefers-reduced-motion:no-preference){
   .profile .va,.profile .poc{animation:rise .7s ease both}
 }
@@ -201,26 +207,58 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="logo.svg" width="38" height="38" alt=""><b>Math by Thomas</b></a>
-    <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html" class="on">Scoreboard</a><a href="algo.html">Algo</a><a href="range-game.html">Range Game</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
+    <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html" class="on">Results</a><a href="algo.html">Algo</a><a href="range-game.html">Range Game</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
   </div>
 </header>
 
 <main>
   <section class="wrap" style="padding-block:44px 8px">
     <p class="eyebrow">Live · updated every trading day</p>
-    <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;margin-top:12px">Daily Scoreboard</h1>
-    <p class="lead" style="margin-top:14px;max-width:40em">Every signal from our live system on Nifty 50, every day, losses included.</p>
-    <p class="ta" style="margin-top:6px">ஒவ்வொரு நாளும் எல்லா signals-இன் முடிவு — நஷ்டம் உட்பட. <span id="sb-period">07 Oct 2026 –</span> · <span id="sb-updated"></span></p>
+    <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;margin-top:12px">Results</h1>
+    <p class="lead" style="margin-top:14px;max-width:40em">Every signal from our live system on Nifty 50 since the public release, losses included — by month, by week and by day.</p>
+    <p class="ta" style="margin-top:6px">ஒவ்வொரு signal-இன் முடிவும் — நஷ்டம் உட்பட — மாதம், வாரம், நாள் வாரியாக ஒரே பக்கத்தில். <span id="sb-period">07 Oct 2026 –</span> · <span id="sb-updated"></span></p>
     <div class="big" style="margin-top:24px">
       <p class="k">ஒட்டுமொத்த முடிவு · Overall result (Nifty points, before costs)</p>
       <p class="v" id="sb-total" data-base="v">—</p>
       <div class="tiles wide">
         <div><b id="sb-trades">—</b><span>Trades</span></div>
+        <div><b id="sb-wbl">—</b><span>Win · Breakeven · Loss</span></div>
         <div><b id="sb-days">—</b><span>Signal நாட்கள் / trading days</span></div>
         <div><b id="sb-pf">—</b><span>Profit factor (days)</span></div>
-        <div><b id="sb-wr">—</b><span id="sb-wr-n">Win rate (days)</span></div>
       </div>
     </div>
+    <div class="jump"><a href="#monthly">Monthly report · மாதம்</a><a href="#weekly">Weekly report · வாரம்</a><a href="#daily">Daily report · நாள்</a><a href="#signals">By signal</a></div>
+    <p class="note ta" style="margin-top:14px">எப்படிப் படிப்பது: Points = Nifty 50 points, brokerage / cost-க்கு முன். Win = + points-ல் முடிந்த trade · Breakeven = 0 points-ல் முடிந்த trade · Loss = − points-ல் முடிந்த trade. Running total = தொடக்கத்திலிருந்து அந்த நாள் / வாரம் / மாதம் வரை சேர்ந்த மொத்தம்.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 class="rep-h" id="monthly">1 · Monthly report</h2><p class="ta">மாதம் வாரியாக · புதிய மாதம் மேலே</p></div></div>
+    <div class="tablewrap"><table class="grid daily">
+      <thead><tr><th>Month</th><th class="n">Trades</th><th class="n">Win · BE · Loss</th><th class="n">5 Fingers</th><th class="n">All signals</th><th class="n">Running total</th></tr></thead>
+      <tbody id="sb-monthly"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 class="rep-h" id="weekly">2 · Weekly report</h2><p class="ta">வாரம் வாரியாக (திங்கள் – வெள்ளி) · புதிய வாரம் மேலே</p></div></div>
+    <div class="tablewrap"><table class="grid daily">
+      <thead><tr><th>Week</th><th class="n">Trades</th><th class="n">Win · BE · Loss</th><th class="n">5 Fingers</th><th class="n">All signals</th><th class="n">Running total</th></tr></thead>
+      <tbody id="sb-weekly"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 class="rep-h" id="daily">3 · Daily report</h2><p class="ta">நாள் வாரியாக · புதிய நாள் மேலே · · = அன்று அந்த signal-இல் trade இல்லை · † = data பிழையால் live log-இல் வராத trade, கையால் சேர்க்கப்பட்டது · 🔬 = சோதனைக் கருவி</p></div></div>
+    <div class="tablewrap"><table class="grid daily">
+      <thead><tr id="sb-dhead"><th>Date</th><th class="n">5 Fingers</th><th class="n">PDH / PDL</th><th class="n">ORB 30 🔬</th><th class="n">Day</th><th class="n">Running</th></tr></thead>
+      <tbody id="sb-daily"></tbody>
+    </table></div>
+    <p class="note ta">Signal இல்லாத நாட்கள் இந்த அட்டவணையில் இல்லை.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 class="rep-h" id="signals">By signal</h2><p class="ta">ஒவ்வொரு signal-உம் தனித்தனியாக, தொடக்கத்திலிருந்து · 🔬 = சோதனைக் கருவிகள்</p></div></div>
+    <div class="four" id="sb-cards"></div>
   </section>
 
   <section class="wrap">
@@ -229,27 +267,15 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
   </section>
 
   <section class="wrap">
-    <div class="sec-head"><div><h2>Signal-wise score</h2><p class="ta">ஒவ்வொரு signal-உம் தனித்தனியாக · 🔬 = சோதனைக் கருவிகள்</p></div></div>
-    <div class="four" id="sb-cards"></div>
-  </section>
-
-  <section class="wrap">
-    <div class="sec-head"><div><h2>Summary</h2></div></div>
+    <div class="sec-head"><div><h2>More numbers</h2></div></div>
     <div class="tablewrap" style="max-width:760px"><table class="kv" id="sb-kv"></table></div>
-  </section>
-
-  <section class="wrap">
-    <div class="sec-head"><div><h2>Day by day</h2><p class="ta">புதிய நாள் மேலே · · = அன்று அந்த signal-இல் trade இல்லை · † = data பிழையால் live log-இல் வராத trade, கையால் சேர்க்கப்பட்டது</p></div></div>
-    <div class="tablewrap"><table class="grid daily">
-      <thead><tr id="sb-dhead"><th>Date</th><th class="n">5 Fingers</th><th class="n">PDH / PDL</th><th class="n">ORB 30 🔬</th><th class="n">Day</th><th class="n">Running</th></tr></thead>
-      <tbody id="sb-daily"></tbody>
-    </table></div>
-    <p class="note ta">Signal இல்லாத நாட்கள் இந்த அட்டவணையில் இல்லை. Points = Nifty points, brokerage / cost-க்கு முன். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. வார விவரம்: <a href="scorecards.html">Scorecards</a> · ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
+    <p class="note ta">இந்த இணையதளத்தில் live முடிவுகள் இந்த ஒரு பக்கத்தில் மட்டுமே உள்ளன; இது server-இலிருந்து தினமும் தானாக update ஆகிறது. குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
   </section>
 </main>
+
 <footer>
   <div class="wrap">
-    <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="algo.html">Algo</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+    <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Results</a><a href="algo.html">Algo</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
     <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
     Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
     <p class="disc">© 2026 Math by Thomas · India</p>
@@ -336,6 +362,40 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
           (g.trades ? fp(g.best) + ' · ' + fp(g.worst) : "—") + '</dd></div></dl></div>';
       }).join("");
     }
+    // ---- weekly and monthly reports, built from the same trade list as everything else on this page
+    (function () {
+      var FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      function dt(s) { var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+      function iso(d) { return d.toISOString().slice(0, 10); }
+      function p2(n) { return (n < 10 ? "0" : "") + n; }
+      function group(keyOf, labelOf) {
+        var order = [], G = {};
+        (sb.trades || []).forEach(function (t) {
+          var k = keyOf(t.date);
+          if (!G[k]) { G[k] = { k: k, n: 0, w: 0, b: 0, l: 0, f: 0, fn: 0, p: 0 }; order.push(k); }
+          var g = G[k]; g.n++; g.p += t.pts;
+          if (t.pts > 0) g.w++; else if (t.pts < 0) g.l++; else g.b++;
+          if (t.tool === "5F") { g.f += t.pts; g.fn++; }
+        });
+        order.sort();
+        var cum = 0, rows = order.map(function (k) { var g = G[k]; cum += g.p; g.cum = cum; g.label = labelOf(k); return g; });
+        var nowKey = keyOf(sb.last_day);
+        return rows.reverse().map(function (g) {
+          return '<tr' + (g.k === nowKey ? ' class="cur"' : '') + '><td>' + g.label + '</td><td class="n">' + g.n + '</td><td class="n">' + g.w + ' · ' + g.b + ' · ' + g.l +
+            '</td><td class="n ' + cls(g.f) + '">' + (g.fn ? fp(g.f) + ' <small>(' + g.fn + ')</small>' : '·') + '</td><th class="n ' + cls(g.p) + '">' + fp(g.p) +
+            '</th><td class="n ' + cls(g.cum) + '">' + fp(g.cum) + '</td></tr>';
+        }).join("");
+      }
+      var mo = $("sb-monthly");
+      if (mo) mo.innerHTML = group(function (d) { return d.slice(0, 7); }, function (k) { return FULL[+k.slice(5, 7) - 1] + " " + k.slice(0, 4); });
+      var wk = $("sb-weekly");
+      if (wk) wk.innerHTML = group(function (d) { var x = dt(d); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return iso(x); },
+        function (k) { var a = dt(k), b = dt(k); b.setUTCDate(b.getUTCDate() + 4);
+          return p2(a.getUTCDate()) + (a.getUTCMonth() === b.getUTCMonth() ? "" : " " + MON[a.getUTCMonth()]) + " – " + p2(b.getUTCDate()) + " " + MON[b.getUTCMonth()] + " " + b.getUTCFullYear(); });
+      var T = { w: 0, b: 0, l: 0 };
+      sb.signals.forEach(function (g) { T.w += g.win; T.b += g.be; T.l += g.loss; });
+      set("sb-wbl", T.w + " · " + T.b + " · " + T.l);
+    })();
     var ch = $("sb-chart"); if (ch) ch.innerHTML = chart(sb.days);
     var dh = $("sb-dhead");
     if (dh) {

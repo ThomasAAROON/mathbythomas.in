@@ -202,7 +202,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="logo.svg" width="38" height="38" alt=""><b>Math by Thomas</b></a>
-    <nav class="main"><a href="index.html" class="on">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="algo.html">Algo</a><a href="range-game.html">Range Game</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="#contact">Contact</a></nav>
+    <nav class="main"><a href="index.html" class="on">Home</a><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Results</a><a href="algo.html">Algo</a><a href="range-game.html">Range Game</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -215,7 +215,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
       <p class="ta">Auction Market Theory, Market Profile மற்றும் data-வில் சோதிக்கப்பட்ட விதிகள் — தமிழில்.</p>
       <div class="cta">
         <a class="btn" href="5-fingers.html">Explore 5 Fingers →</a>
-        <a class="btn alt" href="scoreboard.html">Daily scoreboard</a>
+        <a class="btn alt" href="scoreboard.html">Results</a>
       </div>
     </div>
     <figure class="profile" style="margin:0">
@@ -226,7 +226,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 
   <div class="wrap">
     <div class="now">
-      <a href="scoreboard.html"><span class="chip live">Live · daily</span><b>Scoreboard · <span id="sb-rail">—</span> points</b><span>Updated every trading day · losses included →</span></a>
+      <a href="scoreboard.html"><span class="chip live">Live · daily</span><b>Results · <span id="sb-rail">—</span> points</b><span>Updated every trading day · losses included →</span></a>
       <a href="#bundle"><span class="chip">Price</span><b>5 Fingers indicator</b><span>₹2,500 / month · or ₹23,000 lifetime →</span></a>
       <a href="tradingview-offer.html"><span class="chip">Affiliate</span><b>TradingView</b><span>The chart platform our indicators run on →</span></a>
     </div>
@@ -238,30 +238,22 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
         <h2>Live record · all signals</h2>
         <p class="ta">Nifty 50 மட்டும் · <span id="sb-period">07 Oct 2026 –</span> · Nifty points, before costs · நஷ்டம் உட்பட எல்லா முடிவுகளும் · <span id="sb-updated"></span></p>
       </div>
-      <a href="scoreboard.html">Daily scoreboard →</a>
+      <a href="scoreboard.html">Daily · weekly · monthly results →</a>
     </div>
-    <div class="record">
+    <div class="record" style="display:block">
       <div class="big">
         <p class="k">ஒட்டுமொத்த முடிவு · Overall result</p>
         <p class="v" id="sb-total" data-base="v">— <small>points</small></p>
-        <div class="tiles">
+        <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
           <div><b id="sb-days">—</b><span>Signal நாட்கள் / trading days</span></div>
           <div><b id="sb-pf">—</b><span>Profit factor (லாபம் ÷ நஷ்டம்)</span></div>
           <div><b id="sb-wr">—</b><span id="sb-wr-n">Win rate</span></div>
           <div><b id="sb-dd" class="neg" data-base="">—</b><span>Max drawdown</span></div>
         </div>
-        <img src="5fingers-1month.png" alt="5 Fingers one month live record, 07 October to 06 November 2026" loading="lazy">
-      </div>
-      <div>
-        <div class="tablewrap"><table class="kv" id="sb-kv"></table></div>
-        <h3 style="margin-top:28px">4 signal types · since release</h3>
-        <div class="tablewrap" style="margin-top:10px"><table class="grid">
-          <thead><tr><th>Signal</th><th class="n">Trades</th><th class="n">Points</th><th>Result</th></tr></thead>
-          <tbody id="sb-signals"></tbody>
-        </table></div>
+        <div class="cta" style="margin-top:18px"><a class="btn" href="scoreboard.html">See daily, weekly and monthly results →</a></div>
       </div>
     </div>
-    <p class="note ta">ஒரு நாளில் வந்த எல்லா signals-உம் (5 Fingers, PDH/PDL, ORB 30 / ORB 35) சேர்த்து அந்த நாளின் முடிவு. † = data பிழையால் Telegram-க்கு வராத signals (14 Oct −88, 23 Oct +168) கையால் சேர்க்கப்பட்டவை. 🔬 = சோதனைக் கருவிகள். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. தினசரி விவரம் Scoreboard பக்கத்தில், வார விவரம் Scorecards பக்கத்தில்.</p>
+    <p class="note ta">எல்லா signals-உம் (5 Fingers, PDH/PDL, ORB) சேர்த்த முடிவு · Nifty points, cost-க்கு முன் · தானாக தினமும் update ஆகிறது. நாள், வாரம், மாதம் வாரியான முழு விவரம் <a href="scoreboard.html">Results</a> பக்கத்தில் மட்டும். குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல.</p>
   </section>
 
   <section class="wrap" id="what">
@@ -269,7 +261,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
     <div class="three">
       <div><h3>Market Profile education</h3><p>Auction Market Theory and Market Profile concepts for Tamil-speaking traders, on YouTube and Telegram.</p><p class="ta">தமிழ் traders-க்கு AMT, Market Profile கல்வி.</p></div>
       <div><h3>TradingView indicators</h3><p>Pine Script indicators built from our own research on ten years of Nifty 50 1-minute data.</p><p class="ta">எங்கள் சொந்த ஆய்வின் அடிப்படையில் உருவான indicators.</p></div>
-      <div><h3>Honest records</h3><p>Every live result is published in a weekly scorecard, losses included.</p><p class="ta">ஒவ்வொரு வெள்ளியும் scorecard — நஷ்டம் உட்பட.</p></div>
+      <div><h3>Honest records</h3><p>Every live result is published on the Results page — daily, weekly and monthly, losses included.</p><p class="ta">ஒவ்வொரு முடிவும் Results பக்கத்தில் — நஷ்டம் உட்பட.</p></div>
     </div>
   </section>
 
@@ -285,7 +277,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
       <div class="facts">
         <div><span>Platform</span><b>TradingView (invite-only)</b></div>
         <div><span>Signals</span><b>Live Telegram channel</b></div>
-        <div><span>Record</span><b>Scorecard every Friday</b></div>
+        <div><span>Record</span><b>Results page, updated daily</b></div>
         <div><span>Price</span><b>₹2,500 / month · or ₹23,000 lifetime</b></div>
       </div>
     </div>
@@ -316,7 +308,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
           <li><b>Lifetime — ₹23,000, one-time.</b> The 5 Fingers indicator, the 5 Fingers Telegram channel and future updates. ORB, Market Profile and UYIR are given free with it. The price is the same even if you do not want the free indicators.</li>
           <li>After February 2027, under TradingView's new rules, the monthly payment will have to be made directly to TradingView. TradingView's fee will be added then, so the monthly amount will be a little higher than ₹2,500. The exact amount and date will be announced here.</li>
           <li>Nothing changes for those who already have lifetime access.</li>
-          <li><b>No refund</b> — please study the scorecards and the <a href="risk.html">risk page</a> before you buy</li>
+          <li><b>No refund</b> — please study the <a href="scoreboard.html">results</a> and the <a href="risk.html">risk page</a> before you buy</li>
         </ul>
         <p class="ta" style="margin-top:10px"><b>மாதம் ₹2,500:</b> 5 Fingers indicator + 5 Fingers Telegram channel, பணம் செலுத்திய நாளிலிருந்து 30 நாட்கள். தொடர ஒவ்வொரு மாதமும் புதுப்பிக்க வேண்டும்.<br><b>Lifetime ₹23,000 (ஒரு முறை):</b> ORB, Market Profile, UYIR மூன்றும் இதனுடன் இலவசம். இலவச indicators வேண்டாம் என்றாலும் விலை அதே ₹23,000.<br>பிப்ரவரி 2027-க்குப் பிறகு, TradingView-இன் புதிய விதிகளின்படி மாதக் கட்டணத்தை TradingView-க்கு நேரடியாகச் செலுத்த வேண்டி வரும். அப்போது TradingView-இன் கட்டணமும் சேர்வதால் மாதத் தொகை ₹2,500-ஐ விடச் சற்று அதிகமாக இருக்கும். சரியான தொகையும் தேதியும் இங்கே அறிவிக்கப்படும்.<br>ஏற்கனவே lifetime access உள்ளவர்களுக்கு எந்த மாற்றமும் இல்லை.</p>
       </div>
@@ -341,7 +333,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 
 <footer>
   <div class="wrap">
-    <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Scoreboard</a><a href="algo.html">Algo</a><a href="scorecards.html">Scorecards</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+    <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Results</a><a href="algo.html">Algo</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
     <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
     Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
     <p class="disc" id="visits" hidden>👁 Website visits: <b id="visits-n"></b> <span style="opacity:.75">(counted from 1 Dec 2026)</span></p>
