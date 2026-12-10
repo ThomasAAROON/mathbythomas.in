@@ -1,18 +1,18 @@
 {
  "start": "2026-10-07",
- "last_day": "2026-12-09",
- "updated": "2026-12-09 16:05 IST",
+ "last_day": "2026-12-10",
+ "updated": "2026-12-10 16:05 IST",
  "summary": {
-  "trading_days": 43,
-  "signal_days": 32,
+  "trading_days": 44,
+  "signal_days": 33,
   "no_signal_days": 11,
-  "profit_days": 15,
-  "profit_pts": 3941.2,
+  "profit_days": 16,
+  "profit_pts": 4018.4,
   "loss_days": 13,
   "loss_pts": -1091.6,
   "be_days": 4,
-  "total": 2849.6,
-  "trades": 45,
+  "total": 2926.8,
+  "trades": 46,
   "best_day": {
    "date": "2026-10-15",
    "pts": 646.8
@@ -22,8 +22,8 @@
    "pts": -145.4
   },
   "max_dd": -273.7,
-  "pf": 3.61,
-  "win_rate": 47
+  "pf": 3.68,
+  "win_rate": 48
  },
  "signals": [
   {
@@ -44,13 +44,13 @@
    "key": "PDHL",
    "name": "PDH / PDL break",
    "experimental": false,
-   "trades": 15,
-   "win": 7,
+   "trades": 16,
+   "win": 8,
    "be": 0,
    "loss": 8,
-   "pts": 436.2,
-   "pf": 1.75,
-   "win_rate": 47,
+   "pts": 513.4,
+   "pf": 1.89,
+   "win_rate": 50,
    "best": 287.3,
    "worst": -105.2
   },
@@ -467,6 +467,18 @@
    "total": -55.8,
    "cum": 2849.5,
    "manual": false
+  },
+  {
+   "date": "2026-12-10",
+   "s": {
+    "5F": null,
+    "PDHL": 77.2,
+    "ORB30": null,
+    "ORB35": null
+   },
+   "total": 77.2,
+   "cum": 2926.7,
+   "manual": false
   }
  ],
  "trades": [
@@ -872,6 +884,15 @@
    "side": "SHORT",
    "status": "EXIT_1450",
    "pts": -55.8,
+   "manual": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-10",
+   "tool": "PDHL",
+   "side": "SHORT",
+   "status": "EXIT_1450",
+   "pts": 77.2,
    "manual": false,
    "note": ""
   }
