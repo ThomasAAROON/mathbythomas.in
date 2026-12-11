@@ -1,18 +1,18 @@
 {
  "start": "2026-10-07",
- "last_day": "2026-12-10",
- "updated": "2026-12-10 16:05 IST",
+ "last_day": "2026-12-11",
+ "updated": "2026-12-11 16:05 IST",
  "summary": {
-  "trading_days": 44,
-  "signal_days": 33,
+  "trading_days": 45,
+  "signal_days": 34,
   "no_signal_days": 11,
-  "profit_days": 16,
-  "profit_pts": 4018.4,
+  "profit_days": 17,
+  "profit_pts": 4220.9,
   "loss_days": 13,
   "loss_pts": -1091.6,
   "be_days": 4,
-  "total": 2926.8,
-  "trades": 46,
+  "total": 3129.3,
+  "trades": 47,
   "best_day": {
    "date": "2026-10-15",
    "pts": 646.8
@@ -22,8 +22,8 @@
    "pts": -145.4
   },
   "max_dd": -273.7,
-  "pf": 3.68,
-  "win_rate": 48
+  "pf": 3.87,
+  "win_rate": 50
  },
  "signals": [
   {
@@ -72,14 +72,14 @@
    "key": "ORB35",
    "name": "ORB 35",
    "experimental": false,
-   "trades": 3,
-   "win": 1,
+   "trades": 4,
+   "win": 2,
    "be": 1,
    "loss": 1,
-   "pts": 81.9,
-   "pf": 1.88,
-   "win_rate": 33,
-   "best": 175.0,
+   "pts": 284.5,
+   "pf": 4.06,
+   "win_rate": 50,
+   "best": 202.5,
    "worst": -93.1
   }
  ],
@@ -478,6 +478,18 @@
    },
    "total": 77.2,
    "cum": 2926.7,
+   "manual": false
+  },
+  {
+   "date": "2026-12-11",
+   "s": {
+    "5F": null,
+    "PDHL": null,
+    "ORB30": null,
+    "ORB35": 202.5
+   },
+   "total": 202.5,
+   "cum": 3129.3,
    "manual": false
   }
  ],
@@ -893,6 +905,15 @@
    "side": "SHORT",
    "status": "EXIT_1450",
    "pts": 77.2,
+   "manual": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-11",
+   "tool": "ORB35",
+   "side": "LONG",
+   "status": "EXIT_1450",
+   "pts": 202.5,
    "manual": false,
    "note": ""
   }
