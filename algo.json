@@ -1,20 +1,20 @@
 {
- "updated": "10 Dec 2026 16:15 IST",
+ "updated": "11 Dec 2026 16:15 IST",
  "start": "2026-12-07",
- "last_day": "2026-12-10",
+ "last_day": "2026-12-11",
  "summary": {
-  "trades": 5,
-  "win": 3,
+  "trades": 6,
+  "win": 4,
   "loss": 2,
   "flat": 0,
-  "pts": -11.5,
-  "rs": -747.5,
-  "days": 4,
-  "profit_days": 2,
+  "pts": 95.95,
+  "rs": 6236.75,
+  "days": 5,
+  "profit_days": 3,
   "loss_days": 2,
   "flat_days": 0,
   "open": 0,
-  "best_day": "2026-12-10",
+  "best_day": "2026-12-11",
   "worst_day": "2026-12-07"
  },
  "modes": {
@@ -27,12 +27,12 @@
    "rs": -747.5
   },
   "LIVE": {
-   "trades": 0,
-   "win": 0,
+   "trades": 1,
+   "win": 1,
    "loss": 0,
    "flat": 0,
-   "pts": 0,
-   "rs": 0
+   "pts": 107.45,
+   "rs": 6984.25
   }
  },
  "days": [
@@ -182,6 +182,38 @@
      "status": "CLOSED",
      "pts": 47.15,
      "rs": 3064.75
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "n": 1,
+   "open": 0,
+   "pts": 107.45,
+   "rs": 6984.25,
+   "cum_pts": 95.95,
+   "cum_rs": 6236.75,
+   "trades": [
+    {
+     "date": "2026-12-11",
+     "tool": "ORB35",
+     "name": "ORB 35",
+     "side": "LONG",
+     "mode": "LIVE",
+     "symbol": "NIFTY15DEC2625750CE",
+     "strike": 25750.0,
+     "typ": "CE",
+     "expiry": "2026-12-15",
+     "qty": 65,
+     "nifty": 25735.8,
+     "buy": 168.15,
+     "buy_t": "09:56:05",
+     "sell": 275.6,
+     "sell_t": "14:50:05",
+     "reason": "EXIT_1450",
+     "status": "CLOSED",
+     "pts": 107.45,
+     "rs": 6984.25
     }
    ]
   }
