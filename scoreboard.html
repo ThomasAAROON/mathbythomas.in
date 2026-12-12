@@ -203,6 +203,22 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
   .profile .va,.profile .poc{animation:rise .7s ease both}
 }
 @keyframes rise{from{opacity:.35}to{opacity:1}}
+
+/* one-year simulation block (12-Dec-2026) */
+.simwarn{border:2px solid var(--neg);border-radius:10px;padding:12px 16px;color:var(--neg);font-weight:700;font-size:17px;margin:4px 0 18px;max-width:62em;background:color-mix(in srgb,var(--neg) 8%,transparent)}
+.simwarn span{display:block;font-family:'Noto Sans Tamil',var(--f-body);font-size:16px;margin-top:2px}
+.simbox{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);max-width:760px;margin-top:18px}
+.simhead,.simrow{display:grid;grid-template-columns:86px 1fr 62px 34px;gap:10px;align-items:center}
+.simhead{font-size:12.5px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.simhead span:nth-child(n+3),.simrow .v,.simrow .t{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.simrow{height:30px;font-size:14.5px}
+.simrow .m{color:var(--cream);white-space:nowrap}
+.simrow .t{color:var(--muted);font-size:13px}
+.simrow .trk{position:relative;height:16px;background:linear-gradient(var(--line),var(--line)) 12% 0/1.5px 100% no-repeat}
+.simrow .trk i{position:absolute;top:0;height:16px;border-radius:0 4px 4px 0}
+.simrow .trk i.p{background:var(--pos)}
+.simrow .trk i.n{background:var(--neg);border-radius:4px 0 0 4px}
+@media (max-width:520px){.simhead,.simrow{grid-template-columns:72px 1fr 52px 24px;gap:6px}.simrow{font-size:13.5px}.simhead{font-size:11.5px}.simhead span:last-child{visibility:hidden}.simbox{padding:12px 12px}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -227,7 +243,7 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
         <div><b id="sb-pf">—</b><span>Profit factor (days)</span></div>
       </div>
     </div>
-    <div class="jump"><a href="#monthly">Monthly report · மாதம்</a><a href="#weekly">Weekly report · வாரம்</a><a href="#daily">Daily report · நாள்</a><a href="#signals">By signal</a></div>
+    <div class="jump"><a href="#monthly">Monthly report · மாதம்</a><a href="#weekly">Weekly report · வாரம்</a><a href="#daily">Daily report · நாள்</a><a href="#signals">By signal</a><a href="#simulation">One-year simulation</a></div>
     <p class="note ta" style="margin-top:14px">எப்படிப் படிப்பது: Points = Nifty 50 points, brokerage / cost-க்கு முன். Win = + points-ல் முடிந்த trade · Breakeven = 0 points-ல் முடிந்த trade · Loss = − points-ல் முடிந்த trade. Running total = தொடக்கத்திலிருந்து அந்த நாள் / வாரம் / மாதம் வரை சேர்ந்த மொத்தம்.</p>
   </section>
 
@@ -270,6 +286,42 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
     <div class="sec-head"><div><h2>More numbers</h2></div></div>
     <div class="tablewrap" style="max-width:760px"><table class="kv" id="sb-kv"></table></div>
     <p class="note ta">இந்த இணையதளத்தில் live முடிவுகள் இந்த ஒரு பக்கத்தில் மட்டுமே உள்ளன; இது server-இலிருந்து தினமும் தானாக update ஆகிறது. குறுகிய காலம் மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 class="rep-h" id="simulation">One-year simulation</h2><p class="ta">ஒரு ஆண்டு simulation · 12 Dec 2025 – 11 Dec 2026 · இது live பதிவு அல்ல</p></div></div>
+    <p class="simwarn">⚠️ Past results do not guarantee future results.<span>கடந்த கால முடிவுகள் எதிர்காலத்துக்கு உத்தரவாதம் அல்ல.</span></p>
+    <p class="note" style="margin-top:0">What this is: today's rules of all three signals, applied to past Nifty data for every trading day of this period (246 days). Points are Nifty 50 points <b>after a cost of 6 points per trade</b>. These are not real trades — the live record is the part above. Calculated on 12 Dec 2026; this section does not update daily.</p>
+    <p class="note ta">இது என்ன: மூன்று signals-இன் இன்றைய விதிகளை, இந்தக் காலத்தின் ஒவ்வொரு trading நாளுக்கும் (246 நாட்கள்) பழைய Nifty data-வில் பொருத்திப் பார்த்த கணக்கு. Points = Nifty 50 points, ஒவ்வொரு trade-க்கும் 6 points cost கழித்த பிறகு. இவை உண்மையான trades அல்ல; live பதிவு மேலே உள்ளது.</p>
+    <div class="tablewrap" style="max-width:760px;margin-top:16px"><table class="grid daily">
+      <thead><tr><th>Signal</th><th class="n">Trades</th><th class="n">Points</th><th class="n">Win rate</th><th class="n">PF</th></tr></thead>
+      <tbody>
+        <tr><td>5 Fingers</td><td class="n">69</td><td class="n pos">+1,774</td><td class="n">33%</td><td class="n">2.70</td></tr>
+        <tr><td>ORB 35</td><td class="n">41</td><td class="n pos">+1,449</td><td class="n">46%</td><td class="n">2.38</td></tr>
+        <tr><td>PDH / PDL</td><td class="n">19</td><td class="n pos">+297</td><td class="n">47%</td><td class="n">1.49</td></tr>
+        <tr><td><b>All three · மூன்றும்</b></td><td class="n"><b>129</b></td><td class="n pos"><b>+3,520</b></td><td class="n"><b>40%</b></td><td class="n"><b>2.30</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="simbox">
+      <div class="simhead"><span>Month</span><span>Points after cost · all three signals</span><span>Points</span><span>Trades</span></div>
+<div class="simrow" title="Dec 2025*: +213.4 points, 9 trades"><span class="m">Dec 2025*</span><span class="trk"><i class="p" style="left:12.00%;width:11.00%"></i></span><span class="v pos">+213</span><span class="t">9</span></div>
+<div class="simrow" title="Jan 2026: +59.2 points, 10 trades"><span class="m">Jan 2026</span><span class="trk"><i class="p" style="left:12.00%;width:3.05%"></i></span><span class="v pos">+59</span><span class="t">10</span></div>
+<div class="simrow" title="Feb: -39.0 points, 11 trades"><span class="m">Feb</span><span class="trk"><i class="n" style="left:9.99%;width:2.01%"></i></span><span class="v neg">-39</span><span class="t">11</span></div>
+<div class="simrow" title="Mar: +324.4 points, 11 trades"><span class="m">Mar</span><span class="trk"><i class="p" style="left:12.00%;width:16.73%"></i></span><span class="v pos">+324</span><span class="t">11</span></div>
+<div class="simrow" title="Apr: +240.1 points, 8 trades"><span class="m">Apr</span><span class="trk"><i class="p" style="left:12.00%;width:12.38%"></i></span><span class="v pos">+240</span><span class="t">8</span></div>
+<div class="simrow" title="May: -204.5 points, 6 trades"><span class="m">May</span><span class="trk"><i class="n" style="left:1.45%;width:10.55%"></i></span><span class="v neg">-204</span><span class="t">6</span></div>
+<div class="simrow" title="Jun: -51.4 points, 10 trades"><span class="m">Jun</span><span class="trk"><i class="n" style="left:9.35%;width:2.65%"></i></span><span class="v neg">-51</span><span class="t">10</span></div>
+<div class="simrow" title="Jul: -58.4 points, 11 trades"><span class="m">Jul</span><span class="trk"><i class="n" style="left:8.99%;width:3.01%"></i></span><span class="v neg">-58</span><span class="t">11</span></div>
+<div class="simrow" title="Aug: +27.8 points, 11 trades"><span class="m">Aug</span><span class="trk"><i class="p" style="left:12.00%;width:1.43%"></i></span><span class="v pos">+28</span><span class="t">11</span></div>
+<div class="simrow" title="Sep: +259.4 points, 7 trades"><span class="m">Sep</span><span class="trk"><i class="p" style="left:12.00%;width:13.38%"></i></span><span class="v pos">+259</span><span class="t">7</span></div>
+<div class="simrow" title="Oct: +1,706.5 points, 14 trades"><span class="m">Oct</span><span class="trk"><i class="p" style="left:12.00%;width:88.00%"></i></span><span class="v pos">+1,706</span><span class="t">14</span></div>
+<div class="simrow" title="Nov: +945.1 points, 14 trades"><span class="m">Nov</span><span class="trk"><i class="p" style="left:12.00%;width:48.74%"></i></span><span class="v pos">+945</span><span class="t">14</span></div>
+<div class="simrow" title="Dec 2026*: +97.5 points, 7 trades"><span class="m">Dec 2026*</span><span class="trk"><i class="p" style="left:12.00%;width:5.03%"></i></span><span class="v pos">+98</span><span class="t">7</span></div>
+    </div>
+    <p class="note">* Part months: 12–31 Dec 2025 and 1–11 Dec 2026. · <b>Oct + Nov 2026 gave 75% of the year's points.</b> Losing months: 4 of 13. Maximum drawdown: −477 points (20 Jan – 06 Feb 2026). Worst day: −178 points. Of the 129 trades, 61 ended at the 14:50 exit, 50 at breakeven and 18 at the stop loss.</p>
+    <p class="note ta">* பகுதி மாதங்கள்: 12–31 Dec 2025, 1–11 Dec 2026. · ஆண்டின் points-இல் 75% Oct, Nov இரண்டு மாதங்களில் வந்தது. நஷ்ட மாதங்கள் 13-இல் 4. அதிகபட்ச drawdown −477 points. மோசமான ஒரே நாள் −178 points. 129 trades-இல் 61 trades 14:50 exit, 50 breakeven, 18 stop loss.</p>
+    <p class="note">Limits: some of the rules were chosen in November 2026 after looking at this same year's data, so these numbers are likely better than what could really have been achieved. One good year proves nothing about the next. What this means for one lot and for capital: <a href="realistic-returns.html#one-year">Realistic returns — one-year simulation</a>.</p>
+    <p class="note ta">வரம்புகள்: சில விதிகள் November 2026-இல், இதே ஆண்டின் data-வைப் பார்த்த பிறகு தேர்ந்தெடுக்கப்பட்டவை; அதனால் இந்த எண்கள் உண்மையில் கிடைத்திருக்கக்கூடியதை விட நன்றாகத் தெரியலாம். ஒரு lot-க்கும் capital-க்கும் இதன் பொருள்: <a href="realistic-returns.html#one-year">Realistic returns — ஒரு ஆண்டு simulation</a>.</p>
   </section>
 </main>
 
