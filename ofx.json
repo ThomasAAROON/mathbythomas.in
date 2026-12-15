@@ -1,0 +1,22 @@
+{
+ "updated": "15 Dec 2026 19:28 IST",
+ "start": null,
+ "last_day": null,
+ "summary": {
+  "trades": 0,
+  "win": 0,
+  "loss": 0,
+  "flat": 0,
+  "win_rate": null,
+  "pts": 0,
+  "days": 0,
+  "profit_days": 0,
+  "loss_days": 0,
+  "flat_days": 0,
+  "best_day": null,
+  "worst_day": null
+ },
+ "weeks": [],
+ "months": [],
+ "days": []
+}
