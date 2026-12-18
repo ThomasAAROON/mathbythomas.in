@@ -1,44 +1,44 @@
 {
- "updated": "17 Dec 2026 15:10 IST",
+ "updated": "18 Dec 2026 15:10 IST",
  "start": "2026-12-16",
- "last_day": "2026-12-17",
+ "last_day": "2026-12-18",
  "summary": {
-  "trades": 4,
-  "win": 3,
-  "loss": 1,
+  "trades": 10,
+  "win": 6,
+  "loss": 4,
   "flat": 0,
-  "win_rate": 75.0,
-  "pts": 56.9,
-  "days": 2,
-  "profit_days": 2,
+  "win_rate": 60.0,
+  "pts": 64.5,
+  "days": 3,
+  "profit_days": 3,
   "loss_days": 0,
   "flat_days": 0,
   "best_day": "2026-12-17",
-  "worst_day": "2026-12-16"
+  "worst_day": "2026-12-18"
  },
  "weeks": [
   {
-   "trades": 4,
-   "win": 3,
-   "loss": 1,
+   "trades": 10,
+   "win": 6,
+   "loss": 4,
    "flat": 0,
-   "win_rate": 75.0,
-   "pts": 56.9,
+   "win_rate": 60.0,
+   "pts": 64.5,
    "start": "2026-12-14",
    "end": "2026-12-18",
-   "days": 2
+   "days": 3
   }
  ],
  "months": [
   {
-   "trades": 4,
-   "win": 3,
-   "loss": 1,
+   "trades": 10,
+   "win": 6,
+   "loss": 4,
    "flat": 0,
-   "win_rate": 75.0,
-   "pts": 56.9,
+   "win_rate": 60.0,
+   "pts": 64.5,
    "month": "2026-12",
-   "days": 2
+   "days": 3
   }
  ],
  "days": [
@@ -87,6 +87,62 @@
      "sell_t": "14:21",
      "sell": 25715.0,
      "pts": 25.0
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "n": 6,
+   "pts": 7.6,
+   "cum_pts": 64.5,
+   "trades": [
+    {
+     "date": "2026-12-18",
+     "buy_t": "09:51",
+     "buy": 25659.0,
+     "sell_t": "10:11",
+     "sell": 25684.9,
+     "pts": 25.9
+    },
+    {
+     "date": "2026-12-18",
+     "buy_t": "10:41",
+     "buy": 25730.0,
+     "sell_t": "10:53",
+     "sell": 25762.8,
+     "pts": 32.8
+    },
+    {
+     "date": "2026-12-18",
+     "buy_t": "11:08",
+     "buy": 25800.0,
+     "sell_t": "11:34",
+     "sell": 25770.0,
+     "pts": -30.0
+    },
+    {
+     "date": "2026-12-18",
+     "buy_t": "11:44",
+     "buy": 25805.7,
+     "sell_t": "11:52",
+     "sell": 25775.0,
+     "pts": -30.7
+    },
+    {
+     "date": "2026-12-18",
+     "buy_t": "13:07",
+     "buy": 25784.5,
+     "sell_t": "13:27",
+     "sell": 25753.0,
+     "pts": -31.5
+    },
+    {
+     "date": "2026-12-18",
+     "buy_t": "13:38",
+     "buy": 25780.9,
+     "sell_t": "14:35",
+     "sell": 25822.0,
+     "pts": 41.1
     }
    ]
   }
