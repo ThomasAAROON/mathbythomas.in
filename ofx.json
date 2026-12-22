@@ -1,19 +1,19 @@
 {
- "updated": "21 Dec 2026 15:10 IST",
+ "updated": "22 Dec 2026 15:10 IST",
  "start": "2026-12-16",
- "last_day": "2026-12-21",
+ "last_day": "2026-12-22",
  "summary": {
-  "trades": 11,
-  "win": 6,
+  "trades": 12,
+  "win": 7,
   "loss": 5,
   "flat": 0,
-  "win_rate": 54.5,
-  "pts": 33.5,
-  "days": 4,
-  "profit_days": 3,
+  "win_rate": 58.3,
+  "pts": 63.1,
+  "days": 5,
+  "profit_days": 4,
   "loss_days": 1,
   "flat_days": 0,
-  "best_day": "2026-12-17",
+  "best_day": "2026-12-22",
   "worst_day": "2026-12-21"
  },
  "weeks": [
@@ -29,27 +29,27 @@
    "days": 3
   },
   {
-   "trades": 1,
-   "win": 0,
+   "trades": 2,
+   "win": 1,
    "loss": 1,
    "flat": 0,
-   "win_rate": 0.0,
-   "pts": -31.0,
+   "win_rate": 50.0,
+   "pts": -1.4,
    "start": "2026-12-21",
    "end": "2026-12-25",
-   "days": 1
+   "days": 2
   }
  ],
  "months": [
   {
-   "trades": 11,
-   "win": 6,
+   "trades": 12,
+   "win": 7,
    "loss": 5,
    "flat": 0,
-   "win_rate": 54.5,
-   "pts": 33.5,
+   "win_rate": 58.3,
+   "pts": 63.1,
    "month": "2026-12",
-   "days": 4
+   "days": 5
   }
  ],
  "days": [
@@ -170,6 +170,22 @@
      "sell_t": "11:29",
      "sell": 25628.0,
      "pts": -31.0
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "n": 1,
+   "pts": 29.6,
+   "cum_pts": 63.1,
+   "trades": [
+    {
+     "date": "2026-12-22",
+     "buy_t": "13:49",
+     "buy": 25408.5,
+     "sell_t": "13:59",
+     "sell": 25438.1,
+     "pts": 29.6
     }
    ]
   }
