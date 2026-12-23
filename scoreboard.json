@@ -1,18 +1,18 @@
 {
  "start": "2026-10-07",
- "last_day": "2026-12-22",
- "updated": "2026-12-22 16:05 IST",
+ "last_day": "2026-12-23",
+ "updated": "2026-12-23 16:05 IST",
  "summary": {
-  "trading_days": 52,
-  "signal_days": 37,
+  "trading_days": 53,
+  "signal_days": 38,
   "no_signal_days": 15,
   "profit_days": 19,
   "profit_pts": 4413.1,
   "loss_days": 13,
   "loss_pts": -1091.6,
-  "be_days": 5,
+  "be_days": 6,
   "total": 3321.5,
-  "trades": 51,
+  "trades": 52,
   "best_day": {
    "date": "2026-10-15",
    "pts": 646.8
@@ -23,20 +23,20 @@
   },
   "max_dd": -273.7,
   "pf": 4.04,
-  "win_rate": 51
+  "win_rate": 50
  },
  "signals": [
   {
    "key": "5F",
    "name": "5 Fingers",
    "experimental": false,
-   "trades": 15,
+   "trades": 16,
    "win": 7,
-   "be": 8,
+   "be": 9,
    "loss": 0,
    "pts": 1413.7,
    "pf": null,
-   "win_rate": 47,
+   "win_rate": 44,
    "best": 315.7,
    "worst": 0.0
   },
@@ -527,6 +527,18 @@
    "total": 158.0,
    "cum": 3321.4,
    "manual": false
+  },
+  {
+   "date": "2026-12-23",
+   "s": {
+    "5F": 0.0,
+    "PDHL": null,
+    "ORB30": null,
+    "ORB35": null
+   },
+   "total": 0.0,
+   "cum": 3321.4,
+   "manual": false
   }
  ],
  "trades": [
@@ -986,6 +998,15 @@
    "side": "SHORT",
    "status": "EXIT_1450",
    "pts": 79.0,
+   "manual": false,
+   "note": ""
+  },
+  {
+   "date": "2026-12-23",
+   "tool": "5F",
+   "side": "SHORT",
+   "status": "BE",
+   "pts": 0.0,
    "manual": false,
    "note": ""
   }
