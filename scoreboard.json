@@ -1,11 +1,11 @@
 {
  "start": "2026-10-07",
- "last_day": "2026-12-23",
- "updated": "2026-12-23 16:05 IST",
+ "last_day": "2026-12-24",
+ "updated": "2026-12-24 16:05 IST",
  "summary": {
-  "trading_days": 53,
+  "trading_days": 54,
   "signal_days": 38,
-  "no_signal_days": 15,
+  "no_signal_days": 16,
   "profit_days": 19,
   "profit_pts": 4413.1,
   "loss_days": 13,
