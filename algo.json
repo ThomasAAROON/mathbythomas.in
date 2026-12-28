@@ -1,21 +1,21 @@
 {
- "updated": "23 Dec 2026 16:15 IST",
+ "updated": "28 Dec 2026 15:56 IST",
  "start": "2026-12-07",
- "last_day": "2026-12-23",
+ "last_day": "2026-12-28",
  "summary": {
-  "trades": 11,
+  "trades": 12,
   "win": 5,
-  "loss": 6,
+  "loss": 7,
   "flat": 0,
-  "pts": 79.9,
-  "rs": 5193.5,
-  "days": 9,
+  "pts": 27.3,
+  "rs": 1774.5,
+  "days": 10,
   "profit_days": 4,
-  "loss_days": 5,
+  "loss_days": 6,
   "flat_days": 0,
   "open": 0,
   "best_day": "2026-12-11",
-  "worst_day": "2026-12-07"
+  "worst_day": "2026-12-28"
  },
  "modes": {
   "PAPER": {
@@ -27,12 +27,12 @@
    "rs": -747.5
   },
   "LIVE": {
-   "trades": 6,
+   "trades": 7,
    "win": 2,
-   "loss": 4,
+   "loss": 5,
    "flat": 0,
-   "pts": 91.4,
-   "rs": 5941.0
+   "pts": 38.8,
+   "rs": 2522.0
   }
  },
  "days": [
@@ -363,6 +363,38 @@
      "status": "CLOSED",
      "pts": 15.85,
      "rs": 1030.25
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "n": 1,
+   "open": 0,
+   "pts": -52.6,
+   "rs": -3419.0,
+   "cum_pts": 27.3,
+   "cum_rs": 1774.5,
+   "trades": [
+    {
+     "date": "2026-12-28",
+     "tool": "5F",
+     "name": "5 Fingers",
+     "side": "SHORT",
+     "mode": "LIVE",
+     "symbol": "NIFTY29DEC2625200PE",
+     "strike": 25200.0,
+     "typ": "PE",
+     "expiry": "2026-12-29",
+     "qty": 65,
+     "nifty": 25185.35,
+     "buy": 74.85,
+     "buy_t": "09:21:06",
+     "sell": 22.25,
+     "sell_t": "14:50:08",
+     "reason": "EXIT_1450",
+     "status": "CLOSED",
+     "pts": -52.6,
+     "rs": -3419.0
     }
    ]
   }
