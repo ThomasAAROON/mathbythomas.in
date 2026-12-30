@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does Selling Nifty Options Pay? What Five Years of Data Show — Math by Thomas</title>
+<meta name="description" content="A five-year study of intraday Nifty option selling: 1,229 trading days, January 2022 to December 2026. Ordinary days showed no dependable edge. Results by year, costs, failed variations and limitations. Math by Thomas research.">
+<meta property="og:title" content="Does Selling Nifty Options Pay? What Five Years of Data Show — Math by Thomas">
+<meta property="og:description" content="A five-year study of intraday Nifty option selling: 1,229 trading days, January 2022 to December 2026. Ordinary days showed no dependable edge. Results by year, costs, failed variations and limitations. Math by Thomas research.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mathbythomas.in/nifty-option-selling.html">
+<meta property="og:image" content="https://mathbythomas.in/nifty-option-selling-chart.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="read.css?v=3">
+<script>try{if(localStorage.getItem("mbt-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+
+<style>
+.num td:not(:first-child),.num th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num td.l,.num th.l{text-align:left!important;white-space:normal!important}
+tr.b td{font-weight:700;background:var(--raise)}
+figure{margin:18px 0 6px}figure svg{display:block;width:100%;height:auto}
+figcaption,.small{color:var(--muted);font-size:15px}
+.fig2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+svg text{font-family:var(--f-body);fill:var(--muted);font-size:13px}
+.g{stroke:var(--line);stroke-width:1}.ax{stroke:var(--muted);stroke-width:1}
+.c1{fill:var(--muted);opacity:.6}.c2{fill:var(--gold)}
+.warn{border:2px solid var(--neg);border-radius:10px;padding:12px 16px;margin-top:22px!important}
+.doc h3{margin-top:18px}
+.num td:first-child,.num th:first-child{min-width:150px}
+@media (max-width:600px){.f1 text{font-size:21px}.f1 .alt{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="index.html"><img src="logo.svg" width="46" height="46" alt=""><b>Math by Thomas</b></a>
+  <nav class="main"><a href="index.html">Home</a><a href="5-fingers.html">5 Fingers</a><a href="range-game.html">Range Game</a><a href="scoreboard.html">Results</a><a href="algo.html">5F Algo</a><a href="ofx.html">OFX Algo</a><a href="app/">App</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="policy.html">Sale Policy</a><a href="index.html#contact">Contact</a></nav>
+</header>
+
+<main class="wrap">
+<article class="doc">
+  <div class="hero" style="padding-bottom:0">
+    <p class="ta"><a href="articles.html">← Articles</a> · Options research</p>
+    <h1>Does Selling Nifty Options Pay?</h1>
+    <p class="lead">What five years of data show</p>
+    <p class="ta">Thomas Aaroon · 31 December 2026 · English · Data period: January 2022 – December 2026</p>
+  </div>
+
+<p class="note"><strong>Abstract.</strong> We test short straddles and narrow strangles on weekly Nifty 50 options over 1,229 trading days. After costs, selling on ordinary days shows no dependable edge. The one approach that held up is selling an at-the-money straddle in stages on expiry mornings, with a stop loss on each leg. Its profit factor was 1.96 in the 2022–2024 development period and 1.51 in the 2025–2026 test period. Returns have declined over time and are sensitive to trading costs.</p>
+<div class="stats">
+<div class="stat"><b>1.51</b><span>profit factor in the 2025–2026 test period (1.96 in development)</span></div>
+<div class="stat"><b>+274</b><span>net points per year in 2025–2026</span></div>
+<div class="stat"><b>−162</b><span>largest drawdown in points over five years</span></div>
+<div class="stat"><b>0 of 990</b><span>tested combinations with profit factor above 2 in both periods</span></div>
+</div>
+
+<h2>1. Key findings</h2>
+<ol style="padding-left:22px">
+<li><strong>Expiry day is different.</strong> 68% of the settings tested on expiry day were profitable in both periods, against 15% on other days.</li>
+<li><strong>The stop loss does most of the work.</strong> Without it, the same expiry-day trades broke even in 2022–2024 and the worst day lost 521 points.</li>
+<li><strong>Spreading entries reduces luck.</strong> Results for a single entry time varied widely between nearby minutes.</li>
+<li><strong>The edge is shrinking.</strong> The profit factor fell from 2.63 in 2022 to 1.31 in 2026.</li>
+<li><strong>Costs matter a great deal.</strong> Doubling the assumed cost lowers the test-period profit factor from 1.51 to 1.18.</li>
+</ol>
+
+<h2>2. Data and method</h2>
+<p>The study uses one-minute prices of near-week Nifty options, covering the at-the-money (ATM) strike and two strikes on either side. Each option sold is followed at its original strike until it is closed. When that strike moved outside the recorded range, its price was estimated with the Black-76 model from the nearest recorded strike.</p>
+<p>We first ran a grid of 198 settings: six entry times from 09:20 to 13:15, three structures (ATM straddle and strangles 50 or 100 points out of the money) and eleven stop-loss rules. Each was scored on five groups of days. Rules were chosen using 2022–2024 and then checked on 2025–2026.</p>
+<p>All results are in option points for one unit of the position, scaled to a Nifty level of 24,500 so that years are comparable. A cost of 1.54 points is deducted for each option traded. Stops are checked on one-minute closing prices and executed at the next minute's open. <strong>Profit factor (PF)</strong> is total gains divided by total losses; 1.0 is break-even.</p>
+
+<h2>3. What the broad search showed</h2>
+<div class="tablewrap"><table class="num"><tr><th>Days traded</th><th>Median PF 2022–24</th><th>Median PF 2025–26</th><th>Share profitable in both</th></tr><tr><td>Expiry day</td><td>1.27</td><td>1.17</td><td>68%</td></tr><tr><td>One day before expiry</td><td>1.10</td><td>0.89</td><td>27%</td></tr><tr><td>Two or more days before</td><td>0.99</td><td>0.91</td><td>18%</td></tr><tr><td>Every day</td><td>1.05</td><td>0.96</td><td>34%</td></tr></table></div>
+<h3>Entry time on expiry day</h3>
+<div class="tablewrap"><table class="num"><tr><th>Entry time (expiry day)</th><th>09:20</th><th>09:45</th><th>10:15</th><th>11:15</th><th>12:15</th><th>13:15</th></tr><tr><td>Median PF 2022–24</td><td>1.63</td><td>1.26</td><td>1.49</td><td>1.21</td><td>1.24</td><td>1.17</td></tr><tr><td>Median PF 2025–26</td><td>1.33</td><td>1.23</td><td>1.44</td><td>0.94</td><td>1.24</td><td>0.88</td></tr></table></div>
+<p>Morning entries on expiry day were the strongest area in both periods. Picking the single best setting was less reliable: the 20 settings ranked highest in 2022–2024 had a median PF of 1.85 then and 1.36 afterwards. 7 combinations exceeded 2 in the development period, and none of them did so again in the test period.</p>
+
+<h2>4. The selected approach</h2>
+<div class="tablewrap"><table>
+<tr><td><strong>Days</strong></td><td>Weekly expiry day only</td></tr>
+<tr><td><strong>Entry</strong></td><td>Divide the position into five equal parts and sell an ATM call and put at 09:20, 09:35, 09:50, 10:05 and 10:20</td></tr>
+<tr><td><strong>Stop loss</strong></td><td>Close either leg if its price rises 50% above the price at which it was sold</td></tr>
+<tr><td><strong>After a stop</strong></td><td>Move the stop on the remaining leg of that pair to its entry price</td></tr>
+<tr><td><strong>Exit</strong></td><td>Close all remaining positions at 15:15</td></tr>
+</table></div>
+<p>Entries are staggered because neighbouring minutes gave very different outcomes. With identical rules, single entries between 09:20 and 10:30 produced test-period profit factors from 0.80 to 1.89. The typical straddle premium collected at 09:20 was about 121 points.</p>
+
+<h2>5. Results</h2>
+<h3>Cumulative net profit</h3>
+<figure><svg class="f1" viewBox="0 0 720 300" role="img" aria-label="Cumulative net points rise from 0 in January 2022 to about 1,829 in December 2026"><line class="ax" x1="65" x2="695" y1="250.0" y2="250.0"/><text x="58" y="254.0" text-anchor="end">0</text><line class="g" x1="65" x2="695" y1="197.5" y2="197.5"/><text x="58" y="201.5" text-anchor="end">500</text><line class="g" x1="65" x2="695" y1="145.0" y2="145.0"/><text x="58" y="149.0" text-anchor="end">1,000</text><line class="g" x1="65" x2="695" y1="92.5" y2="92.5"/><text x="58" y="96.5" text-anchor="end">1,500</text><line class="g" x1="65" x2="695" y1="40.0" y2="40.0"/><text x="58" y="44.0" text-anchor="end">2,000</text><line class="ax" stroke-dasharray="4 4" x1="443.6" x2="443.6" y1="22" y2="262"/><text x="435.6" y="28" text-anchor="end">Development period</text><text x="451.6" y="28">Test period</text><text x="65" y="282" text-anchor="middle">Jan 2022</text><text class=alt x="191" y="282" text-anchor="middle">Jan 2023</text><text x="317" y="282" text-anchor="middle">Jan 2024</text><text class=alt x="443" y="282" text-anchor="middle">Jan 2025</text><text x="569" y="282" text-anchor="middle">Jan 2026</text><text class=alt x="695" y="282" text-anchor="end">Jan 2027</text><polyline points="65.0,250.0 66.7,251.0 69.1,251.9 71.6,250.2 74.0,251.0 76.4,249.6 78.8,250.4 81.3,254.5 83.7,253.2 86.0,248.0 88.4,248.2 90.8,244.4 93.3,246.4 95.7,245.2 98.1,249.0 100.2,246.0 103.0,243.3 105.4,242.0 107.8,247.7 110.2,243.1 112.7,239.1 115.1,247.3 117.4,251.1 119.8,248.5 122.2,246.0 124.7,246.6 127.1,239.5 129.5,229.9 131.9,226.2 134.4,225.3 136.8,221.5 139.2,218.2 141.6,214.9 144.1,216.9 146.4,218.4 148.8,222.1 151.2,223.6 153.6,221.0 156.1,218.2 158.5,216.9 160.9,210.5 163.3,209.6 165.8,207.3 168.2,204.6 170.6,196.7 173.0,196.1 175.5,194.6 177.8,193.4 180.2,193.0 182.6,190.8 185.0,190.8 187.5,186.5 189.9,184.0 192.3,182.8 194.7,179.7 197.2,178.2 199.2,175.8 202.0,175.7 204.4,176.4 206.9,175.1 209.2,174.0 211.6,170.1 214.0,168.7 216.4,168.8 218.9,170.6 221.0,174.7 223.7,175.3 226.1,177.8 228.6,176.4 231.0,174.4 233.4,173.2 235.8,172.5 238.1,169.5 240.6,172.5 243.0,171.3 245.4,169.5 247.8,171.6 250.3,171.2 252.4,167.8 255.1,164.9 257.5,165.9 260.0,165.9 262.4,163.4 264.8,161.5 267.2,162.4 269.5,160.7 272.0,160.8 274.4,163.0 276.8,159.7 279.2,158.0 281.7,156.9 284.1,159.3 286.5,161.2 288.9,157.6 291.4,157.6 293.8,154.6 296.2,159.3 298.6,155.0 300.9,155.7 303.4,154.8 305.8,155.5 308.2,154.4 310.6,156.1 313.1,154.2 315.5,154.0 317.9,151.9 320.3,150.0 322.8,153.8 325.2,154.3 327.6,147.9 329.9,147.5 332.3,146.1 334.8,148.5 337.2,150.0 339.6,146.9 342.0,144.8 344.5,147.3 346.9,150.1 349.3,155.5 351.3,151.5 354.2,159.6 356.6,161.6 359.0,154.0 361.3,150.9 363.7,157.0 366.2,155.6 368.6,153.8 371.0,148.8 373.4,142.0 375.9,137.9 378.3,140.7 380.7,139.8 383.1,141.4 385.6,145.4 388.0,142.0 390.4,139.1 392.7,146.1 394.8,137.7 397.6,133.5 400.0,139.1 402.4,136.9 404.8,143.1 407.3,143.8 409.7,145.6 412.1,144.3 414.5,142.7 417.0,139.5 419.4,135.6 421.7,132.6 424.1,127.2 426.5,125.7 429.0,117.1 431.4,120.4 433.8,120.0 436.2,120.5 438.7,116.9 441.1,115.5 443.5,111.3 445.9,114.0 448.4,112.5 450.8,110.2 453.1,98.3 455.5,94.3 457.9,98.1 460.4,92.1 462.8,89.8 465.2,94.0 467.6,95.5 470.1,99.3 472.5,94.7 474.9,92.1 476.9,79.2 479.8,81.0 482.2,80.7 484.2,85.1 486.9,86.3 489.3,87.6 491.8,85.1 494.2,87.1 496.6,89.1 499.0,88.9 501.5,86.0 503.9,90.9 506.3,95.3 508.7,92.0 511.1,93.6 513.5,92.2 515.9,90.8 518.3,94.7 520.7,90.4 523.2,89.7 525.6,93.0 527.3,94.5 529.7,89.7 532.1,88.6 534.6,91.6 537.0,91.3 539.4,91.6 541.8,89.8 543.9,85.2 546.7,82.5 549.0,80.5 551.4,82.9 553.9,82.1 556.3,83.2 558.7,78.9 561.1,80.4 563.5,77.2 566.0,74.0 568.4,75.0 570.8,76.5 573.2,80.1 575.7,77.3 578.1,76.9 580.4,65.0 582.8,59.9 585.3,60.2 587.7,57.5 589.8,54.1 592.5,49.2 594.9,54.1 597.4,58.5 599.4,56.6 602.2,55.2 604.2,52.1 607.1,48.8 609.5,48.7 611.8,50.1 614.2,47.6 616.7,49.9 619.1,51.1 621.5,52.1 623.9,53.7 626.3,48.7 628.8,49.5 631.2,53.1 633.6,55.0 636.0,53.9 638.5,51.8 640.8,51.9 643.2,52.7 645.6,45.5 648.1,46.4 650.5,49.6 652.9,53.0 655.3,53.0 657.7,50.2 660.2,48.9 662.6,49.3 665.0,46.5 667.4,49.4 669.5,49.0 672.2,50.9 674.6,47.0 676.7,51.1 679.5,51.2 681.6,51.7 684.3,55.3 686.7,58.7 689.1,59.1 691.6,57.8 694.0,58.0" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linejoin="round"/></svg><figcaption>Figure 1. Cumulative net option points of the expiry-day staggered straddle, January 2022 – December 2026. Source: author's calculations.</figcaption></figure>
+<div class="tablewrap"><table class="num"><tr><th>Period</th><th>Expiries</th><th>Net points</th><th>Profit factor</th><th>Win rate</th><th>Max drawdown</th><th>Worst day</th></tr><tr><td>2022</td><td>52</td><td>+629</td><td>2.63</td><td>67%</td><td>−114</td><td>−78</td></tr><tr><td>2023</td><td>52</td><td>+285</td><td>1.96</td><td>63%</td><td>−87</td><td>−45</td></tr><tr><td>2024</td><td>52</td><td>+366</td><td>1.56</td><td>62%</td><td>−162</td><td>−76</td></tr><tr><td>2025</td><td>53</td><td>+386</td><td>1.70</td><td>57%</td><td>−153</td><td>−46</td></tr><tr><td>2026</td><td>52</td><td>+162</td><td>1.31</td><td>46%</td><td>−130</td><td>−47</td></tr><tr class="b"><td>2022–2024</td><td>156</td><td>+1,280</td><td>1.96</td><td>64%</td><td>−162</td><td>−78</td></tr><tr class="b"><td>2025–2026</td><td>105</td><td>+548</td><td>1.51</td><td>51%</td><td>−153</td><td>−47</td></tr><tr class="b"><td>All years</td><td>261</td><td>+1,829</td><td>1.76</td><td>59%</td><td>−162</td><td>−78</td></tr></table></div>
+<p>The average winning day made 28 points and the average losing day lost 23. 17 of 20 quarters were profitable, and the longest losing run was 6 expiries. After weekly expiry moved from Thursday to Tuesday in September 2025, the profit factor was 1.54. In July–December 2026 it was 0.82, a net result of −46 points.</p>
+<p>For scale, one point on a lot of 65 units is ₹65, so the 2025–2026 average equals roughly ₹17,800 per lot per year before tax. Running all five parts requires at least five lots.</p>
+
+<h2>6. Robustness</h2>
+<p class="small"><svg width="14" height="12" style="display:inline-block;width:14px"><rect class="c1" width="14" height="12"/></svg> 2022–2024 &nbsp; <svg width="14" height="12" style="display:inline-block;width:14px"><rect class="c2" width="14" height="12"/></svg> 2025–2026</p>
+<figure><div class="fig2"><div><h3>By stop-loss size</h3><svg viewBox="0 0 380 250" role="img" aria-label="Profit factor by stop-loss size"><line class="g" x1="38" x2="372" y1="200.0" y2="200.0"/><text x="32" y="204.0" text-anchor="end">0.0</text><line class="g" x1="38" x2="372" y1="166.0" y2="166.0"/><text x="32" y="170.0" text-anchor="end">0.5</text><line class="g" x1="38" x2="372" y1="132.0" y2="132.0"/><text x="32" y="136.0" text-anchor="end">1.0</text><line class="g" x1="38" x2="372" y1="98.0" y2="98.0"/><text x="32" y="102.0" text-anchor="end">1.5</text><line class="g" x1="38" x2="372" y1="64.0" y2="64.0"/><text x="32" y="68.0" text-anchor="end">2.0</text><line class="g" x1="38" x2="372" y1="30.0" y2="30.0"/><text x="32" y="34.0" text-anchor="end">2.5</text><rect class="c1" x="46.6" y="75.6" width="19.8" height="124.4"><title>30%: 1.83</title></rect><rect class="c2" x="68.4" y="109.6" width="19.8" height="90.4"><title>30%: 1.33</title></rect><text x="67.5" y="218" text-anchor="middle">30%</text><rect class="c1" x="101.6" y="66.0" width="19.8" height="134.0"><title>40%: 1.97</title></rect><rect class="c2" x="123.4" y="98.0" width="19.8" height="102.0"><title>40%: 1.50</title></rect><text x="122.5" y="218" text-anchor="middle">40%</text><rect class="c1" x="156.6" y="66.7" width="19.8" height="133.3"><title>50%: 1.96</title></rect><rect class="c2" x="178.4" y="97.3" width="19.8" height="102.7"><title>50%: 1.51</title></rect><text x="177.5" y="218" text-anchor="middle">50%</text><rect class="c1" x="211.6" y="76.9" width="19.8" height="123.1"><title>60%: 1.81</title></rect><rect class="c2" x="233.4" y="100.7" width="19.8" height="99.3"><title>60%: 1.46</title></rect><text x="232.5" y="218" text-anchor="middle">60%</text><rect class="c1" x="266.6" y="63.3" width="19.8" height="136.7"><title>75%: 2.01</title></rect><rect class="c2" x="288.4" y="96.0" width="19.8" height="104.0"><title>75%: 1.53</title></rect><text x="287.5" y="218" text-anchor="middle">75%</text><rect class="c1" x="321.6" y="86.4" width="19.8" height="113.6"><title>100%: 1.67</title></rect><rect class="c2" x="343.4" y="106.2" width="19.8" height="93.8"><title>100%: 1.38</title></rect><text x="342.5" y="218" text-anchor="middle">100%</text><line x1="38" x2="372" y1="132.0" y2="132.0" stroke="var(--neg)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="205" y="241" text-anchor="middle">Stop loss per leg</text></svg></div>
+<div><h3>By day of the expiry cycle</h3><svg viewBox="0 0 380 250" role="img" aria-label="Profit factor by trading days before expiry"><line class="g" x1="38" x2="372" y1="200.0" y2="200.0"/><text x="32" y="204.0" text-anchor="end">0.0</text><line class="g" x1="38" x2="372" y1="166.0" y2="166.0"/><text x="32" y="170.0" text-anchor="end">0.5</text><line class="g" x1="38" x2="372" y1="132.0" y2="132.0"/><text x="32" y="136.0" text-anchor="end">1.0</text><line class="g" x1="38" x2="372" y1="98.0" y2="98.0"/><text x="32" y="102.0" text-anchor="end">1.5</text><line class="g" x1="38" x2="372" y1="64.0" y2="64.0"/><text x="32" y="68.0" text-anchor="end">2.0</text><line class="g" x1="38" x2="372" y1="30.0" y2="30.0"/><text x="32" y="34.0" text-anchor="end">2.5</text><rect class="c1" x="47.9" y="66.7" width="23.8" height="133.3"><title>Expiry: 1.96</title></rect><rect class="c2" x="73.7" y="97.3" width="23.8" height="102.7"><title>Expiry: 1.51</title></rect><text x="73.0" y="218" text-anchor="middle">Expiry</text><rect class="c1" x="113.9" y="125.2" width="23.8" height="74.8"><title>1: 1.10</title></rect><rect class="c2" x="139.7" y="137.4" width="23.8" height="62.6"><title>1: 0.92</title></rect><text x="139.0" y="218" text-anchor="middle">1</text><rect class="c1" x="179.9" y="93.2" width="23.8" height="106.8"><title>2: 1.57</title></rect><rect class="c2" x="205.7" y="130.6" width="23.8" height="69.4"><title>2: 1.02</title></rect><text x="205.0" y="218" text-anchor="middle">2</text><rect class="c1" x="245.9" y="156.5" width="23.8" height="43.5"><title>3: 0.64</title></rect><rect class="c2" x="271.7" y="143.6" width="23.8" height="56.4"><title>3: 0.83</title></rect><text x="271.0" y="218" text-anchor="middle">3</text><rect class="c1" x="311.9" y="143.6" width="23.8" height="56.4"><title>4: 0.83</title></rect><rect class="c2" x="337.7" y="130.0" width="23.8" height="70.0"><title>4: 1.03</title></rect><text x="337.0" y="218" text-anchor="middle">4</text><line x1="38" x2="372" y1="132.0" y2="132.0" stroke="var(--neg)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="205" y="241" text-anchor="middle">Trading days before expiry</text></svg></div></div>
+<figcaption>Figure 2. Profit factor when one rule is changed. The dashed line marks break-even. Source: author's calculations, 2022–2026.</figcaption></figure>
+<p>Stops anywhere from 40% to 75% behaved similarly, which suggests the result does not hinge on one exact number. The same rules applied on other days of the week did not carry over into the test period.</p>
+<div class="tablewrap"><table class="num"><tr><th>Variation</th><th>PF 2022–24</th><th>PF 2025–26</th><th>Worst day</th></tr><tr class="b"><td>Base rules</td><td>1.96</td><td>1.51</td><td>−78</td></tr><tr><td>Cost 2.5 points per option</td><td>1.68</td><td>1.30</td><td>−80</td></tr><tr><td>Cost 3.08 points per option (double)</td><td>1.53</td><td>1.18</td><td>−81</td></tr><tr><td>Extra 2 points of slippage on each stop</td><td>1.53</td><td>1.24</td><td>−84</td></tr><tr><td>Stops executed 3 minutes late</td><td>1.56</td><td>1.51</td><td>−99</td></tr><tr><td>All entries 5 minutes later</td><td>1.85</td><td>1.55</td><td>−91</td></tr><tr><td>All entries 10 minutes later</td><td>1.68</td><td>1.33</td><td>−99</td></tr><tr><td>Three entries only (09:20, 09:50, 10:20)</td><td>1.89</td><td>1.60</td><td>−95</td></tr><tr><td>Strikes 50 points out of the money</td><td>1.96</td><td>1.75</td><td>−63</td></tr><tr><td>Other leg's stop left unchanged</td><td>1.71</td><td>1.34</td><td>−108</td></tr><tr><td>Exit at 14:45</td><td>1.78</td><td>1.38</td><td>−78</td></tr><tr><td>Take profit at 50% of premium</td><td>1.74</td><td>1.33</td><td>−78</td></tr><tr><td>No stop loss</td><td>1.00</td><td>1.23</td><td>−521</td></tr></table></div>
+<p>The average gain in the test period was only 5.2 points per expiry, so modest increases in cost or slippage remove much of it. Re-selecting the ten best expiry-day settings at the start of each year, using only earlier data, gave a profit factor of 0.94 in 2023–2024 and 1.49 in 2025–2026.</p>
+
+<h2>7. Other approaches tested</h2>
+<div class="tablewrap"><table class="num"><tr><th>Approach</th><th>PF 2022–24</th><th>PF 2025–26</th><th class="l">Assessment</th></tr><tr class="b"><td>Expiry-day staggered straddle</td><td>1.96</td><td>1.51</td><td class="l">Most consistent</td></tr><tr><td>Same rules on other days</td><td>0.99</td><td>0.98</td><td class="l">No edge</td></tr><tr><td>Best single setting for every day</td><td>1.42</td><td>1.16</td><td class="l">Weakened in the test period</td></tr><tr><td>Re-enter a stopped leg once</td><td>1.53</td><td>1.16</td><td class="l">Worse than the base rules</td></tr><tr><td>Re-centre the straddle after a move</td><td>1.69</td><td>1.43</td><td class="l">Best of 16 variants; larger drawdowns</td></tr><tr><td>Sell the dearer side by IV skew</td><td>1.50</td><td>1.37</td><td class="l">Large one-day losses</td></tr><tr><td>Same, skew relative to last 20 days</td><td>1.38</td><td>1.14</td><td class="l">Mostly disappeared</td></tr><tr><td>Sell one side by OI flow</td><td>1.27</td><td>1.14</td><td class="l">Weak</td></tr><tr><td>Sell one side with the morning trend</td><td>1.09</td><td>1.04</td><td class="l">No edge</td></tr><tr><td>Overnight straddle, every night</td><td>1.05</td><td>1.25</td><td class="l">Exposed to large gaps</td></tr><tr><td>Overnight straddle into expiry</td><td>1.02</td><td>2.15</td><td class="l">Worked only in 2025–2026</td></tr></table></div>
+<p class="small">IV skew is the difference between call and put implied volatility one strike out of the money. OI flow is the rise in put open interest minus the rise in call open interest. Overnight trades run from 15:15 to 09:20 the next day; about 12% of their exits are estimated.</p>
+<p>We also tried sixteen filters for choosing which days to trade, including the level and change of implied volatility, premium relative to recent volatility, the opening gap, trading volume and the build-up of open interest. None gave a dependable improvement. Entering only after the straddle had already lost value in the morning raised the profit factor in development but not in the test period, and reduced total profit. A statistical model combining these filters was also inconsistent.</p>
+
+<h2>8. Limitations</h2>
+<ul>
+<li><strong>Selection.</strong> The choice to stagger entries and the general form of the rules were settled during the research, after some test-period results had been seen. Live results should be expected to be weaker.</li>
+<li><strong>Sample size.</strong> The test period contains 105 expiries. The t-statistic of 1.6 is not statistically conclusive.</li>
+<li><strong>Tail risk.</strong> Unhedged short options can lose far more than the premium received. A sudden move can jump past a stop loss and cause a larger loss than any in this sample.</li>
+<li><strong>Scope.</strong> Strangles wider than 100 points, iron condors and hedged positions were outside the available data.</li>
+<li><strong>Estimated prices.</strong> About 11% of exits used estimated prices. Substituting recorded prices for nearly half of them left the result unchanged.</li>
+<li><strong>Practical costs.</strong> Margin requirements, fixed brokerage, taxes and changes in exchange rules are not modelled.</li>
+</ul>
+
+<h2>9. Conclusion</h2>
+<p>In this sample, the reward for selling Nifty options intraday was concentrated on expiry mornings and depended on disciplined stop losses. That reward has diminished over the five years and can be consumed by trading costs. Common variations, including selling every day, holding overnight and filtering days with volatility or open-interest signals, did not show a reliable advantage.</p>
+<p class="warn"><strong>Disclaimer.</strong> This paper is for educational and research purposes only. It is not investment advice or a recommendation to buy or sell any security. All figures come from historical simulations, which have inherent limitations, and <strong class="neg">past performance does not indicate future results</strong>. Trading in options involves substantial risk of loss. Readers should consult a SEBI-registered investment adviser before making any investment decision.</p>
+<p class="small">© 2026 Thomas Aaroon, Math by Thomas.</p>
+
+</article>
+</main>
+<footer class="wrap">
+  <nav><a href="5-fingers.html">5 Fingers</a><a href="scoreboard.html">Results</a><a href="articles.html">Articles</a><a href="books.html">Books</a><a href="about.html">About</a><a href="risk.html">Risk &amp; Expectations</a><a href="policy.html">Sale Policy</a><a href="privacy.html">Privacy</a></nav>
+    <p class="follow-line">Follow: <a href="https://www.youtube.com/@mathbythomas" target="_blank" rel="noopener">YouTube</a><a href="https://www.tradingview.com/u/MathThomas/" target="_blank" rel="noopener">TradingView</a><a href="https://t.me/Math_Thomas" target="_blank" rel="noopener">Telegram</a></p>
+  <p class="disc">Math by Thomas is not a SEBI-registered Investment Adviser or Research Analyst. All content and tools are for educational purposes only and are not investment advice. Past results do not guarantee future results. Trading involves risk of loss.<br>
+  Math by Thomas SEBI பதிவு பெற்ற முதலீட்டு ஆலோசகர் / Research Analyst அல்ல. கல்வி நோக்கத்துக்கு மட்டுமே; முதலீட்டு ஆலோசனை அல்ல.</p>
+  <p class="disc">© 2026 Math by Thomas · India</p>
+</footer>
+<button class="themebtn" id="themebtn" type="button"></button>
+<script>(function(){var h=document.documentElement,b=document.getElementById("themebtn");function s(){b.textContent=h.dataset.theme==="dark"?"☀ Light":"🌙 Dark"}b.onclick=function(){if(h.dataset.theme==="dark"){delete h.dataset.theme}else{h.dataset.theme="dark"}try{localStorage.setItem("mbt-theme",h.dataset.theme==="dark"?"dark":"light")}catch(e){}s()};s()})();</script>
+<script data-goatcounter="https://mathbythomas.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
