@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OFX Algo — Math by Thomas</title>
-<meta name="description" content="MbT OFX LONG — an experimental order-flow signal on Nifty futures. Every trade and the daily points, losses included. Educational record, not advice.">
+<meta name="description" content="MbT OFX LONG — an experimental order-flow signal, paper record on the Nifty spot ATM CALL. Every trade and the daily points, losses included. Educational record, not advice.">
 <meta property="og:title" content="OFX Algo — Math by Thomas">
 <meta property="og:description" content="MbT OFX LONG — every trade and the daily points, losses included. Educational record, not advice.">
 <meta property="og:type" content="website">
@@ -205,6 +205,7 @@ table.daily td.n,table.daily th.n{font-family:var(--f-num);font-variant-numeric:
 .notice li{margin-top:4px;font-size:15px}
 .big .v2{font-family:var(--f-num);font-size:clamp(20px,2.6vw,26px);font-weight:600;margin-top:4px}
 .big .v2 small{font-size:14px;color:var(--muted);font-weight:400}
+.big .v:not(.pos):not(.neg){color:var(--cream)}
 .mode{display:inline-block;font-family:var(--f-num);font-size:11px;letter-spacing:1px;padding:2px 7px;border-radius:999px;border:1px solid var(--gold-d);color:var(--gold)}
 .mode.live{border-color:var(--pos);color:var(--pos)}
 table.alltr th,table.alltr td{padding:10px 8px}
@@ -222,20 +223,21 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
   <section class="wrap" style="padding-block:44px 8px">
     <p class="eyebrow">Experimental · updated every trading day</p>
     <h1 style="font-size:clamp(34px,5vw,54px);font-weight:800;margin-top:12px">MbT OFX LONG — Daily record</h1>
-    <p class="lead" style="margin-top:14px;max-width:40em">An experimental order-flow signal on Nifty futures: every trade, every day, losses included.</p>
+    <p class="lead" style="margin-top:14px;max-width:40em">An experimental order-flow signal, paper record on the Nifty spot ATM CALL: every trade, every day, losses included.</p>
     <p class="ta" style="margin-top:6px">Order flow அடிப்படையிலான சோதனை signal-இன் பதிவு — ஒவ்வொரு trade-உம், நஷ்டம் உட்பட. <span id="ox-period"></span> · <span id="ox-updated"></span></p>
     <div class="notice">
       <p><b>படிக்கும் முன் · Read first</b></p>
       <ul>
         <li>இது ஒரு <b>சோதனை (experimental)</b> signal. நம் சொந்த order flow ஆய்விலிருந்து உருவானது; குறுகிய காலப் பதிவு மட்டுமே. <span class="ta">An experiment from our own order-flow research — a short record only.</span></li>
-        <li>விலைகள் அனைத்தும் <b>Nifty futures</b> (current month) விலைகள். Spot விலையிலிருந்து வேறுபடும்.</li>
-        <li>Points = EXIT விலை − BUY விலை (futures points), <b>brokerage / charges-க்கு முன்</b>. உண்மையான trade-இல் charges மற்றும் slippage இருக்கும்.</li>
+        <li><b>1 Jan 2027 முதல்</b> பதிவாகும் விலை: <b>Nifty spot ATM CALL</b> (weekly option). இது <b>paper பதிவு</b>; உண்மையான order அல்ல.</li>
+        <li>16–31 Dec 2026 பதிவு <b>Nifty futures</b> விலையில் உள்ளது; அது கீழே தனியாக இருக்கிறது. இரண்டின் points-ம் சேர்க்கப்படவில்லை.</li>
+        <li>Points = CALL EXIT விலை − CALL BUY விலை, <b>brokerage / charges-க்கு முன்</b>. உண்மையான trade-இல் charges மற்றும் slippage இருக்கும்.</li>
         <li>LONG மட்டும். ஒரே நேரத்தில் ஒரு trade மட்டும்; ஒவ்வொரு trade-உம் அதே நாளில் முடியும்.</li>
         <li>இது ஆலோசனை அல்ல. <span class="ta">Not advice. Educational record only.</span></li>
       </ul>
     </div>
     <div class="big" style="margin-top:24px">
-      <p class="k">ஒட்டுமொத்த முடிவு · Overall result (Nifty futures points, before charges)</p>
+      <p class="k">1 Jan 2027 முதல் · Overall result (CALL option points, before charges) <span class="mode">PAPER</span></p>
       <p class="v" id="ox-pts" data-base="v">—</p>
       <p class="v2" id="ox-wr" data-base="v2">—</p>
       <div class="tiles wide">
@@ -279,10 +281,66 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
   <section class="wrap">
     <div class="sec-head"><div><h2>All trades</h2><p class="ta">ஒவ்வொரு trade-இன் விவரம் · புதியது மேலே</p></div></div>
     <div class="tablewrap"><table class="grid daily alltr">
-      <thead><tr><th>Date</th><th class="n">BUY</th><th class="n">EXIT</th><th class="n">Points</th><th>Result</th></tr></thead>
+      <thead><tr><th>Date</th><th>CALL</th><th class="n">BUY</th><th class="n">EXIT</th><th class="n">Points</th><th>Result</th></tr></thead>
       <tbody id="ox-trlist"></tbody>
     </table></div>
+  </section>
+
+  <section class="wrap" id="futures-record">
+    <div class="sec-head"><div><h2>முந்தைய பதிவு · Nifty futures</h2><p class="ta">16–31 Dec 2026 · முடிந்த பதிவு; இதில் புதிய trade சேராது. மேலே உள்ள option points-உடன் சேர்க்கப்படவில்லை.</p></div></div>
+    <div class="big" style="margin-top:24px">
+      <p class="k">16–31 Dec 2026 · Overall result (Nifty futures points, before charges)</p>
+      <p class="v" id="fx-pts" data-base="v">—</p>
+      <p class="v2" id="fx-wr" data-base="v2">—</p>
+      <div class="tiles wide">
+        <div><b id="fx-trades">—</b><span>Trades</span></div>
+        <div><b id="fx-days">—</b><span>Trade நடந்த நாட்கள்</span></div>
+        <div><b id="fx-pd" class="pos">—</b><span>லாப நாட்கள்</span></div>
+        <div><b id="fx-ld" class="neg">—</b><span>நஷ்ட நாட்கள்</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 style="font-size:22px">Summary · futures</h2></div></div>
+    <div class="tablewrap" style="max-width:760px"><table class="kv" id="fx-kv"></table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 style="font-size:22px">Month by month · futures</h2></div></div>
+    <div class="tablewrap" style="max-width:760px"><table class="grid daily">
+      <thead><tr><th>Month</th><th class="n">Days</th><th class="n">Trades</th><th class="n">Win rate</th><th class="n">Points</th></tr></thead>
+      <tbody id="fx-months"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 style="font-size:22px">Week by week · futures</h2><p class="ta">புதிய வாரம் மேலே</p></div></div>
+    <div class="tablewrap" style="max-width:760px"><table class="grid daily">
+      <thead><tr><th>Week</th><th class="n">Days</th><th class="n">Trades</th><th class="n">Win rate</th><th class="n">Points</th></tr></thead>
+      <tbody id="fx-weeks"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 style="font-size:22px">Day by day · futures</h2><p class="ta">புதிய நாள் மேலே · signal இல்லாத நாட்கள் இந்த அட்டவணையில் இல்லை</p></div></div>
+    <div class="tablewrap"><table class="grid daily">
+      <thead><tr><th>Date</th><th class="n">Trades</th><th class="n">Points</th><th class="n">Running points</th></tr></thead>
+      <tbody id="fx-daily"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><div><h2 style="font-size:22px">All trades · futures</h2><p class="ta">ஒவ்வொரு trade-இன் விவரம் · புதியது மேலே</p></div></div>
+    <div class="tablewrap"><table class="grid daily alltr">
+      <thead><tr><th>Date</th><th class="n">BUY</th><th class="n">EXIT</th><th class="n">Points</th><th>Result</th></tr></thead>
+      <tbody id="fx-trlist"></tbody>
+    </table></div>
+  </section>
+
+  <section class="wrap">
     <p class="note ta">குறுகிய காலப் பதிவு மட்டுமே — எந்த system-ஐயும் மதிப்பிட இது போதாது; இது எதிர்காலக் கணிப்பு அல்ல. 5 Fingers signals-இன் முடிவு: <a href="scoreboard.html">Results</a> · ஆபத்துகள்: <a href="risk.html">Risk &amp; Expectations</a>.</p>
+
   </section>
 </main>
 
@@ -304,6 +362,7 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
   function sg(x) { return x > 0 ? "+" : x < 0 ? "−" : ""; }
   function pt(x) { if (x === null || x === undefined) return "—"; return sg(x) + Math.abs(x).toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   function px(x) { return x === null || x === undefined ? "—" : x.toLocaleString("en-IN", { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function px2(x) { return x === null || x === undefined ? "—" : x.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function wr(x) { return x === null || x === undefined ? "—" : x.toFixed(1) + "%"; }
   function cls(x) { return x > 0 ? "pos" : x < 0 ? "neg" : ""; }
   function $(id) { return document.getElementById(id); }
@@ -315,19 +374,22 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
     }).join("") || '<tr><td colspan="5">இன்னும் trade இல்லை</td></tr>';
   }
 
-  function render(a) {
+  function render(p, a) {
+    var opt = p === "ox-", no = a.no_price || [];
     var s = a.summary, days = a.days;
-    set("ox-period", a.start ? fd(a.start) + " – " + fd(a.last_day) : "");
-    set("ox-updated", "Updated " + a.updated);
-    set("ox-pts", pt(s.pts) + " <small>points</small>", cls(s.pts));
-    set("ox-wr", "Win rate " + wr(s.win_rate) + " <small>(" + s.win + " லாபம் · " + s.loss + " நஷ்டம்)</small>");
-    set("ox-trades", s.trades);
-    set("ox-days", s.days);
-    set("ox-pd", s.profit_days);
-    set("ox-ld", s.loss_days);
+    if (opt) {
+      set("ox-period", fd(a.start) + " முதல்");
+      set("ox-updated", "Updated " + a.updated);
+    }
+    set(p + "pts", pt(s.pts) + " <small>points</small>", cls(s.pts));
+    set(p + "wr", "Win rate " + wr(s.win_rate) + " <small>(" + s.win + " லாபம் · " + s.loss + " நஷ்டம்)</small>");
+    set(p + "trades", s.trades);
+    set(p + "days", s.days);
+    set(p + "pd", s.profit_days);
+    set(p + "ld", s.loss_days);
     var byDate = {}; days.forEach(function (d) { byDate[d.date] = d; });
     var best = byDate[s.best_day], worst = byDate[s.worst_day];
-    var kv = $("ox-kv");
+    var kv = $(p + "kv");
     if (kv) kv.innerHTML =
       '<tr><td>Trade நடந்த நாட்கள்</td><th>' + s.days + '</th></tr>' +
       '<tr><td>லாபத்தில் முடிந்த நாட்கள்</td><th class="pos">' + s.profit_days + '</th></tr>' +
@@ -336,29 +398,38 @@ table.daily td small{color:var(--muted);font-family:var(--f-num);font-size:12px}
       '<tr><td>Win rate</td><th>' + wr(s.win_rate) + '</th></tr>' +
       (best ? '<tr><td>Best day</td><th class="' + cls(best.pts) + '">' + pt(best.pts) + ' (' + fd(best.date) + ')</th></tr>' : '') +
       (worst ? '<tr><td>Worst day</td><th class="' + cls(worst.pts) + '">' + pt(worst.pts) + ' (' + fd(worst.date) + ')</th></tr>' : '') +
+      (no.length ? '<tr><td>விலை கிடைக்காத trades (கணக்கில் இல்லை)</td><th>' + no.length + '</th></tr>' : '') +
       '<tr class="total"><td>ஒட்டுமொத்த points (charges-க்கு முன்)</td><th class="' + cls(s.pts) + '">' + pt(s.pts) + '</th></tr>';
-    set("ox-months", grp(a.months, function (r) { return fm(r.month); }));
-    set("ox-weeks", grp(a.weeks, function (r) { return fs(r.start) + " – " + fs(r.end); }));
-    set("ox-daily", days.slice().reverse().map(function (d) {
+    set(p + "months", grp(a.months, function (r) { return fm(r.month); }));
+    set(p + "weeks", grp(a.weeks, function (r) { return fs(r.start) + " – " + fs(r.end); }));
+    set(p + "daily", days.slice().reverse().map(function (d) {
       return '<tr><td>' + fd(d.date) + '</td><td class="n">' + d.n + '</td><th class="n ' + cls(d.pts) + '">' + pt(d.pts) +
         '</th><td class="n ' + cls(d.cum_pts) + '">' + pt(d.cum_pts) + '</td></tr>';
     }).join("") || '<tr><td colspan="4">இன்னும் trade இல்லை</td></tr>');
-    var h = "";
-    days.slice().reverse().forEach(function (d) {
-      d.trades.slice().reverse().forEach(function (t) {
-        h += '<tr><td>' + fs(t.date) + '</td><td class="n">' + px(t.buy) + ' <small>' + t.buy_t + '</small></td>' +
-          '<td class="n">' + px(t.sell) + ' <small>' + t.sell_t + '</small></td>' +
-          '<th class="n ' + cls(t.pts) + '">' + pt(t.pts) + '</th><td>' + (t.pts > 0 ? "✅" : t.pts < 0 ? "❌" : "—") + '</td></tr>';
-      });
-    });
-    set("ox-trlist", h || '<tr><td colspan="5">இன்னும் trade இல்லை — முதல் நாள் 16 Dec 2026</td></tr>');
+    var list = [];
+    days.forEach(function (d) { list = list.concat(d.trades); });
+    list = list.concat(no).sort(function (x, y) { return x.date + x.buy_t < y.date + y.buy_t ? 1 : -1; });
+    var f = opt ? px2 : px;
+    set(p + "trlist", list.map(function (t) {
+      var has = t.pts !== undefined;
+      return '<tr><td>' + fs(t.date) + '</td>' +
+        (opt ? '<td>' + (t.strike ? t.strike + ' CE <small>' + fs(t.expiry) + '</small>' : '—') + '</td>' : '') +
+        '<td class="n">' + (has ? f(t.buy) : "—") + ' <small>' + t.buy_t + '</small></td>' +
+        '<td class="n">' + (has ? f(t.sell) : "—") + ' <small>' + t.sell_t + '</small></td>' +
+        (has ? '<th class="n ' + cls(t.pts) + '">' + pt(t.pts) + '</th><td>' + (t.pts > 0 ? "✅" : t.pts < 0 ? "❌" : "—") + '</td>'
+             : '<td class="n">—</td><td>விலை இல்லை</td>') + '</tr>';
+    }).join("") || '<tr><td colspan="6">இன்னும் trade இல்லை</td></tr>');
   }
 
-  try {
-    fetch("ofx.json?t=" + Date.now(), { cache: "no-store" })
+  function load(file, p, fail) {
+    fetch(file + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(render)
-      .catch(function () { set("ox-updated", "data இன்னும் வரவில்லை — முதல் நாள் 16 Dec 2026"); });
+      .then(function (a) { render(p, a); })
+      .catch(fail);
+  }
+  try {
+    load("ofx_option.json", "ox-", function () { set("ox-updated", "data இன்னும் வரவில்லை"); });
+    load("ofx.json", "fx-", function () {});
   } catch (e) {}
 })();
 </script>
