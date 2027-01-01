@@ -1,0 +1,23 @@
+{
+ "updated": "01 Jan 2027 20:02 IST",
+ "start": "2027-01-01",
+ "last_day": null,
+ "no_price": [],
+ "summary": {
+  "trades": 0,
+  "win": 0,
+  "loss": 0,
+  "flat": 0,
+  "win_rate": null,
+  "pts": 0,
+  "days": 0,
+  "profit_days": 0,
+  "loss_days": 0,
+  "flat_days": 0,
+  "best_day": null,
+  "worst_day": null
+ },
+ "weeks": [],
+ "months": [],
+ "days": []
+}
